@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Investigate unexpected Windows restarts with PowerShell | WDT</title>
+  <meta name="description" content="Investigate unexpected Windows reboots using a time-windowed read-only report with Kernel-Power, BugCheck, event log and update context.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#05080b">
+  <link rel="canonical" href="https://wdt.digital/cases/windows-investigate-unexpected-restart.html">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/social-preview.svg" type="image/svg+xml">
+  <script src="../assets/site.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Windows Diagnostics Toolkit">
+  <meta property="og:title" content="Investigate unexpected Windows restarts with PowerShell | WDT">
+  <meta property="og:description" content="Investigate unexpected Windows reboots using a time-windowed read-only report with Kernel-Power, BugCheck, event log and update context.">
+  <meta property="og:url" content="https://wdt.digital/cases/windows-investigate-unexpected-restart.html">
+  <meta property="og:image" content="https://wdt.digital/assets/social-preview.png">
+  <meta property="og:image:alt" content="Windows Diagnostics Toolkit terminal interface">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Investigate unexpected Windows restarts with PowerShell | WDT">
+  <meta name="twitter:description" content="Investigate unexpected Windows reboots using a time-windowed read-only report with Kernel-Power, BugCheck, event log and update context.">
+  <meta name="twitter:image" content="https://wdt.digital/assets/social-preview.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Investigate unexpected Windows restarts with PowerShell",
+      "description": "Investigate unexpected Windows reboots using a time-windowed read-only report with Kernel-Power, BugCheck, event log and update context.",
+      "url": "https://wdt.digital/cases/windows-investigate-unexpected-restart.html",
+      "mainEntityOfPage": "https://wdt.digital/cases/windows-investigate-unexpected-restart.html",
+      "author": {
+        "@type": "Person",
+        "name": "0x0bug",
+        "url": "https://github.com/0x0bug"
+      },
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://wdt.digital/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Windows Diagnostics Toolkit",
+          "item": "https://wdt.digital/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Troubleshooting guides",
+          "item": "https://wdt.digital/cases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Unexpected Windows restarts",
+          "item": "https://wdt.digital/cases/windows-investigate-unexpected-restart.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="route-in">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="hdr" data-open="0">
+  <nav class="hdr-in" aria-label="Primary navigation">
+    <a class="brand" href="../" aria-label="Windows Diagnostics Toolkit home"><span class="brand-mark" aria-hidden="true">WDT</span><span class="brand-name">Windows Diagnostics Toolkit</span></a>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">≡</button>
+    <div class="wnav" id="site-nav"><a href="../">Home</a><a href="./">Guides</a><a href="../download/">Download</a><a class="gh" href="https://github.com/0x0bug/windows-diagnostics-toolkit">GitHub <span class="link-arrow" aria-hidden="true">↗</span></a></div>
+  </nav>
+</header>
+<main id="main-content">
+  <div class="article breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="./">Guides</a><span aria-hidden="true">/</span><span>Unexpected Windows restarts</span></div>
+  <article class="article">
+    <div class="eyebrow">Windows troubleshooting</div>
+    <h1>Investigate unexpected Windows restarts with PowerShell</h1>
+    <p class="lead">Separate a reboot symptom from its possible causes by collecting crash, event and update evidence around the reported time.</p>
+    <p class="article-meta">Windows 10 / 11 · Read-only · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
+    <div class="toc"><strong>On this page</strong><ul><li><a href="#command">Command</a></li><li><a href="#interpretation">Interpret the evidence</a></li><li><a href="#limitations">Limitations</a></li></ul></div>
+    <h2 id="command">Run WDT</h2>
+    <p>Use the <a href="../download/">release ZIP</a> and open PowerShell in the extracted directory. These examples use the published beta's command-line interface.</p>
+    <div class="panel article-command"><div class="panel-hd"><span class="ttl">PowerShell</span><span class="end"><button type="button" class="wbtn wbtn--mini" data-copy-target="article-command" data-copy-status="article-copy-status" aria-label="Copy the PowerShell command">COPY</button></span></div><pre class="mono-block" id="article-command"><code>.\Invoke-WindowsDiagnostics.ps1 -IncidentSymptom UnexpectedRestart `
+  -IncidentAt &#x27;2026-12-01T14:30:00+02:00&#x27; `
+  -IncidentBeforeMinutes 30 -IncidentAfterMinutes 30 `
+  -PrivacyMode -ExportMarkdown -OutputDirectory C:\WdtReports</code></pre></div><span id="article-copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+    <p>Replace the example timestamp with the approximate time of the incident, including seconds and an explicit time-zone offset. The command gathers Crashes, Events and Updates once each. It produces TXT and optional Markdown, not JSON. Do not combine incident mode with other collection selectors, snapshot or network probe options.</p>
+    <h2>Check reboot events without WDT</h2>
+    <pre><code>Get-WinEvent -FilterHashtable @{
+  LogName='System'; ID=41,1001,1074,6008
+  StartTime=(Get-Date).AddDays(-3)
+} -MaxEvents 50 |
+  Select-Object TimeCreated,ProviderName,Id,LevelDisplayName</code></pre>
+    <p>Compare timestamps with the user's account of the restart. Check the provider as well as the ID and review messages locally. A limited event list is not a full reboot history.</p>
+    <h2 id="interpretation">Interpret the evidence</h2>
+    <ul class="checklist"><li><strong>Kernel-Power 41:</strong> a restart without orderly shutdown was recorded; this is not a cause.</li><li><strong>BugCheck evidence:</strong> can support a system-crash investigation, unlike a generic restart signal.</li><li><strong>User32 1074:</strong> can identify a process requesting a shutdown or restart.</li><li><strong>Update context:</strong> a nearby update failure or installation observation is timing evidence, not proof of a causal link.</li></ul>
+    <p><strong>Illustrative example:</strong> an Event 41 immediately after the user noticed a reboot with no recognized BugCheck does not distinguish a power interruption from a hang or hardware problem. Preserve the observed time and relevant logs rather than asserting a failed PSU or driver.</p>
+    <h2 id="limitations">Limits and next steps</h2>
+    <p>The timeline uses the requested interval and the available observed data; future portions and missing sources remain unknown. Evidence timestamps may be recording time rather than the precise incident time. WDT does not analyze memory dump contents, determine a root cause or automatically repair the machine. Preserve dumps for qualified analysis if available.</p>
+    <p>See Microsoft's <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart">guide to Kernel-Power Event ID 41</a> and <a href="windows-update-pending-reboot.html">WDT's Windows Update reboot indicator guide</a>.</p>
+
+    <h2>Reference and related guides</h2>
+    <p><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/v0.2.0-beta.3/docs/usage.md">WDT release usage guide</a> · <a href="../sample-report/">Sample report</a> · <a href="windows-diagnostic-report-for-tech-support.html">Complete support report</a> · <a href="windows-application-crashes.html">Application crash logs</a></p>
+    <div class="actions"><a class="button primary" href="../download/">Get WDT</a><a class="button" href="./">Browse all guides</a></div>
+  </article>
+</main>
+<footer><div class="wrap">Windows Diagnostics Toolkit reports evidence and does not automatically repair Windows.</div></footer>
+</body>
+</html>

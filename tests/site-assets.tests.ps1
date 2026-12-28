@@ -275,6 +275,10 @@ try {
     $quickCommandText = [System.Net.WebUtility]::HtmlDecode([regex]::Replace($quickCommandMatch.Groups[1].Value, '<[^>]+>', ''))
     $quickCommandText = ($quickCommandText -replace '(?m)^\s*PS>\s?', '').Trim()
     Assert-True ($quickCommandText -ceq $bootstrapCommand) 'Quick-start COPY target does not contain the canonical bootstrap command.'
+    $fastPanelOffset = $indexHtml.IndexOf('run-method--primary', [System.StringComparison]::Ordinal)
+    $manualPanelOffset = $indexHtml.IndexOf('run-method--release', [System.StringComparison]::Ordinal)
+    Assert-True ($fastPanelOffset -ge 0 -and $manualPanelOffset -gt $fastPanelOffset) 'Fast PowerShell launch must come before the manual ZIP option.'
+
     Assert-True ($indexHtml -match '(?i)<section\b[^>]*\bid=["'']quick-start["'']') 'Quick-start section is missing its permanent ID.'
     Assert-True (@([regex]::Matches($indexHtml, '(?i)href=["'']#quick-start["'']')).Count -eq 3) 'Header, hero and bottom CTA must target #quick-start.'
     Assert-True ($indexHtml.Contains($releaseUrl)) 'Home page is missing the GitHub prerelease URL.'

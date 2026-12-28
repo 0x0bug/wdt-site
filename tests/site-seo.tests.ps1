@@ -291,6 +291,17 @@ foreach ($file in $htmlFiles) {
     if ($relativePath -like 'cases/windows-*.html' -and $html -notmatch '"@type"\s*:\s*"TechArticle"') {
         Add-TestIssue "$relativePath is missing TechArticle structured data."
     }
+    if ($relativePath -like 'cases/windows-*.html') {
+        $modified = Get-FirstMatchValue -Text $html -Pattern '"dateModified"\s*:\s*"([^"]+)"'
+        $visibleDate = Get-FirstMatchValue -Text $html -Pattern '<time\s+datetime=["'']([^"'']+)["'']'
+        if ([string]::IsNullOrWhiteSpace($modified) -or $modified -cne $visibleDate -or $modified -notmatch '^\d{4}-\d{2}-\d{2}$') {
+            Add-TestIssue "$relativePath is missing a matching visible content review date and TechArticle dateModified."
+        }
+        if ($html -notmatch 'https://learn\.microsoft\.com/') {
+            Add-TestIssue "$relativePath is missing a supporting Microsoft reference."
+        }
+    }
+
 
     $referenceMatches = [regex]::Matches($html, '(?i)\b(?<attribute>href|src)=["''](?<reference>[^"'']+)["'']')
     foreach ($referenceMatch in $referenceMatches) {
@@ -315,9 +326,15 @@ foreach ($relativePath in $indexableRelativePaths) {
     }
 }
 
+foreach ($requiredPage in @('download/index.html', 'cases/windows-compare-diagnostic-snapshots.html', 'cases/windows-investigate-unexpected-restart.html')) {
+    if ($requiredPage -cnotin $indexableRelativePaths) {
+        Add-TestIssue "Required public SEO page is missing: $requiredPage"
+    }
+}
+
 $homeHtml = Get-Content -LiteralPath (Join-Path $siteRoot 'index.html') -Raw
-$expectedHomeTitle = 'Windows Diagnostics Toolkit (WDT) | Read-Only PowerShell Diagnostics'
-$expectedHomeDescription = 'Collect system, performance, network, security, storage, update and crash diagnostics from Windows 10 and 11 in one structured read-only report.'
+$expectedHomeTitle = 'Windows Diagnostics Toolkit (WDT) | Free PowerShell Diagnostics'
+$expectedHomeDescription = 'Free, open-source Windows diagnostic tool for Windows 10/11. Collect local system, crash, network and security reports with PowerShell and Privacy Mode.'
 if ((Get-FirstMatchValue -Text $homeHtml -Pattern '<title>\s*(.*?)\s*</title>') -cne $expectedHomeTitle) {
     Add-TestIssue 'Home title does not match the canonical product entity positioning.'
 }

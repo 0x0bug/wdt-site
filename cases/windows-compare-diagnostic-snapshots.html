@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Windows diagnostic snapshots with PowerShell | WDT</title>
+  <meta name="description" content="Save two structured Windows diagnostic snapshots and compare changes offline to investigate updates, crashes and system state without changing the computer.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#05080b">
+  <link rel="canonical" href="https://wdt.digital/cases/windows-compare-diagnostic-snapshots.html">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/social-preview.svg" type="image/svg+xml">
+  <script src="../assets/site.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Windows Diagnostics Toolkit">
+  <meta property="og:title" content="Compare Windows diagnostic snapshots with PowerShell | WDT">
+  <meta property="og:description" content="Save two structured Windows diagnostic snapshots and compare changes offline to investigate updates, crashes and system state without changing the computer.">
+  <meta property="og:url" content="https://wdt.digital/cases/windows-compare-diagnostic-snapshots.html">
+  <meta property="og:image" content="https://wdt.digital/assets/social-preview.png">
+  <meta property="og:image:alt" content="Windows Diagnostics Toolkit terminal interface">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compare Windows diagnostic snapshots with PowerShell | WDT">
+  <meta name="twitter:description" content="Save two structured Windows diagnostic snapshots and compare changes offline to investigate updates, crashes and system state without changing the computer.">
+  <meta name="twitter:image" content="https://wdt.digital/assets/social-preview.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Compare Windows diagnostic snapshots with PowerShell",
+      "description": "Save two structured Windows diagnostic snapshots and compare changes offline to investigate updates, crashes and system state without changing the computer.",
+      "url": "https://wdt.digital/cases/windows-compare-diagnostic-snapshots.html",
+      "mainEntityOfPage": "https://wdt.digital/cases/windows-compare-diagnostic-snapshots.html",
+      "author": {
+        "@type": "Person",
+        "name": "0x0bug",
+        "url": "https://github.com/0x0bug"
+      },
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://wdt.digital/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Windows Diagnostics Toolkit",
+          "item": "https://wdt.digital/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Troubleshooting guides",
+          "item": "https://wdt.digital/cases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compare diagnostic snapshots",
+          "item": "https://wdt.digital/cases/windows-compare-diagnostic-snapshots.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="route-in">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="hdr" data-open="0">
+  <nav class="hdr-in" aria-label="Primary navigation">
+    <a class="brand" href="../" aria-label="Windows Diagnostics Toolkit home"><span class="brand-mark" aria-hidden="true">WDT</span><span class="brand-name">Windows Diagnostics Toolkit</span></a>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">≡</button>
+    <div class="wnav" id="site-nav"><a href="../">Home</a><a href="./">Guides</a><a href="../download/">Download</a><a class="gh" href="https://github.com/0x0bug/windows-diagnostics-toolkit">GitHub <span class="link-arrow" aria-hidden="true">↗</span></a></div>
+  </nav>
+</header>
+<main id="main-content">
+  <div class="article breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="./">Guides</a><span aria-hidden="true">/</span><span>Compare diagnostic snapshots</span></div>
+  <article class="article">
+    <div class="eyebrow">Windows troubleshooting</div>
+    <h1>Compare Windows diagnostic snapshots with PowerShell</h1>
+    <p class="lead">Capture before-and-after evidence around a planned change, then use an offline comparison rather than manually diffing full reports.</p>
+    <p class="article-meta">Windows 10 / 11 · Read-only · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
+    <div class="toc"><strong>On this page</strong><ul><li><a href="#command">Command</a></li><li><a href="#interpretation">Interpret the evidence</a></li><li><a href="#limitations">Limitations</a></li></ul></div>
+    <h2 id="command">Run WDT</h2>
+    <p>Use the <a href="../download/">release ZIP</a> and open PowerShell in the extracted directory. These examples use the published beta's command-line interface.</p>
+    <div class="panel article-command"><div class="panel-hd"><span class="ttl">PowerShell</span><span class="end"><button type="button" class="wbtn wbtn--mini" data-copy-target="article-command" data-copy-status="article-copy-status" aria-label="Copy the PowerShell command">COPY</button></span></div><pre class="mono-block" id="article-command"><code>.\Invoke-WindowsDiagnostics.ps1 -Module System,Crashes,Events,Updates `
+  -SaveSnapshot -PrivacyMode -ExportMarkdown -OutputDirectory C:\WdtReports</code></pre></div><span id="article-copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+    <p>Run the same command once before and once after the change. Keep the two JSON paths; the filenames contain timestamps and generated IDs. Compare them using the actual generated filenames, not these placeholders.</p>
+    <pre><code>.\Invoke-WindowsDiagnostics.ps1 -BeforeSnapshot C:\WdtReports\before.json `
+  -AfterSnapshot C:\WdtReports\after.json -ExportMarkdown `
+  -OutputDirectory C:\WdtReports</code></pre>
+    <p>The second command reads the two JSON files and writes a new comparison report. It neither gathers live Windows state nor edits the input files.</p>
+    <h2 id="interpretation">Interpret the comparison</h2>
+    <ul class="checklist"><li><strong>Changed:</strong> a known comparable fact, such as the OS build, differs.</li><li><strong>NewlyObserved:</strong> evidence appeared within the relevant collection scope.</li><li><strong>NotComparable:</strong> a value cannot be reliably matched, for example because the privacy scopes differ.</li><li><strong>InformationLost:</strong> previously available information was unavailable later; it does not mean the underlying object was removed.</li></ul>
+    <p><strong>Illustrative example:</strong> an OS build changes between reports and a crash event appears after the change. This helps establish what was observed and when. It does not prove the update caused the crash. The observation counts can overlap across sources and do not represent unique incidents.</p>
+    <h2 id="limitations">Limitations and privacy</h2>
+    <p>Use only explicit System, Crashes, Events and Updates selections with <code>-SaveSnapshot</code>; <code>-All</code> and interactive mode are not supported for snapshots in this release. The evidence windows move over time and may have source limits. A missing event cannot establish resolution. WDT does not authenticate that two snapshots describe the same computer. Review both JSONs and the comparison before sharing; identical-looking redaction tokens need not identify the same object across snapshots.</p>
+    <p>Without WDT, compare locally recorded Windows build values using <code>Get-CimInstance Win32_OperatingSystem</code>. This is useful for one fact, but does not capture structured source availability or incident context. <a href="https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-5.1">Microsoft CIM examples</a>.</p>
+
+    <h2>Reference and related guides</h2>
+    <p><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/v0.2.0-beta.3/docs/usage.md">WDT release usage guide</a> · <a href="../sample-report/">Sample report</a> · <a href="windows-diagnostic-report-for-tech-support.html">Complete support report</a> · <a href="windows-application-crashes.html">Application crash logs</a></p>
+    <div class="actions"><a class="button primary" href="../download/">Get WDT</a><a class="button" href="./">Browse all guides</a></div>
+  </article>
+</main>
+<footer><div class="wrap">Windows Diagnostics Toolkit reports evidence and does not automatically repair Windows.</div></footer>
+</body>
+</html>

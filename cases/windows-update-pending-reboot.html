@@ -41,7 +41,8 @@
         "publisher": {"@type": "Person", "name": "0x0bug", "url": "https://github.com/0x0bug"},
         "isPartOf": {"@id": "https://wdt.digital/#website"},
         "about": ["Windows Update", "pending reboot", "installed updates", "PowerShell diagnostics"],
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "dateModified": "2026-12-28"
       },
       {
         "@type": "BreadcrumbList",
@@ -70,7 +71,7 @@
     <div class="eyebrow">Windows Update troubleshooting</div>
     <h1>Check Windows Update pending reboot indicators</h1>
     <p class="lead">Inspect recent installed updates, common reboot indicators and Windows Update related service state without starting an update scan, installing anything or resetting update components.</p>
-    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · Read-only</p>
+    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · Read-only · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
 
     <div class="toc"><strong>On this page</strong><ul><li><a href="#command">Command to run</a></li><li><a href="#checks">Update evidence collected</a></li><li><a href="#interpretation">How to interpret reboot indicators</a></li><li><a href="#limits">Limits and next steps</a></li></ul></div>
 
@@ -127,6 +128,16 @@
       <li>Review optional update events when the local state appears inconsistent.</li>
       <li>Follow the approved restart or servicing procedure for the machine.</li>
     </ol>
+
+    <h2>Check the same evidence without WDT</h2>
+    <p>These built-in Windows PowerShell checks are read-only and can be run without WDT.</p>
+    <pre><code>Get-HotFix | Sort-Object InstalledOn -Descending |
+  Select-Object -First 10 HotFixID,InstalledOn
+Test-Path &#x27;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending&#x27;
+Test-Path &#x27;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired&#x27;</code></pre>
+    <p><strong>Illustrative interpretation:</strong> A True registry-path result indicates a particular local reboot marker; False does not rule out other reboot indicators. The hotfix inventory is limited and cannot establish that Windows is fully patched. Check Windows Update UI and managed maintenance policy before restarting.</p>
+    <p>See <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-hotfix">Microsoft: Get-HotFix</a> for command behavior. If a command fails or returns incomplete data, record that limitation rather than assuming the system is healthy.</p>
+
 
     <h2>Related Windows troubleshooting guides</h2>
     <div class="related-links">
