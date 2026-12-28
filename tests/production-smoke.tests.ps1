@@ -119,7 +119,11 @@ Assert-True ($baseUri.AbsolutePath -ceq '/') "Base URL must point to the site ro
 $directClient = New-SiteHttpClient -AllowAutoRedirect $false -UserAgent 'wdt-production-smoke/1.0'
 $redirectClient = New-SiteHttpClient -AllowAutoRedirect $true -UserAgent 'wdt-production-smoke/1.0'
 try {
-    $expectedHomeTitle = 'Windows Diagnostics Toolkit (WDT) | Read-Only PowerShell Diagnostics'
+    # Keep production verification tied to the exact source revision instead of duplicating copy.
+    $sourceHomeHtml = Get-Content -LiteralPath (Join-Path $repositoryRoot 'index.html') -Raw
+    $sourceTitleMatches = @([regex]::Matches($sourceHomeHtml, '(?is)<title>[^<]+</title>'))
+    Assert-True ($sourceTitleMatches.Count -eq 1) 'Checked-out homepage must contain exactly one nonempty title.'
+    $expectedHomeTitleTag = $sourceTitleMatches[0].Value
     $crawlerUserAgents = [ordered]@{
         'WDT smoke' = 'wdt-production-smoke/1.0'
         'Googlebot' = 'Googlebot'
@@ -136,7 +140,7 @@ try {
             $crawlerResponse = Get-SiteResponse -Client $crawlerClient -Url $BaseUrl
             try {
                 $crawlerHtml = Assert-HtmlResponse -Response $crawlerResponse -Url "$BaseUrl ($crawlerName)" -ExpectedCanonical $BaseUrl
-                Assert-True ($crawlerHtml.Contains("<title>$expectedHomeTitle</title>", [System.StringComparison]::Ordinal)) "$crawlerName received HTTP 200 without the expected homepage title; a challenge page may have been returned."
+                Assert-True ($crawlerHtml.Contains($expectedHomeTitleTag, [System.StringComparison]::Ordinal)) "$crawlerName received HTTP 200 without the expected homepage title; a challenge page may have been returned."
             }
             finally {
                 $crawlerResponse.Dispose()
