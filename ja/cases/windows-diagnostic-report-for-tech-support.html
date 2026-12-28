@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技術サポート向け Windows 診断レポートの作成 | WDT</title>
+  <meta name="description" content="PowerShell で Windows のローカル診断レポートを作成し、検出結果を確認して、機密情報を取り除いてからサポートに共有します。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#05080b">
+  <link rel="canonical" href="https://wdt.digital/ja/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="en" href="https://wdt.digital/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="ru" href="https://wdt.digital/ru/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="de" href="https://wdt.digital/de/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="es" href="https://wdt.digital/es/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="fr" href="https://wdt.digital/fr/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://wdt.digital/pt-br/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://wdt.digital/zh-cn/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="ja" href="https://wdt.digital/ja/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="x-default" href="https://wdt.digital/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="icon" href="../../assets/social-preview.svg" type="image/svg+xml">
+  <script src="../../assets/site.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Windows Diagnostics Toolkit">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="技術サポート向け Windows 診断レポートの作成 | WDT">
+  <meta property="og:description" content="PowerShell で Windows のローカル診断レポートを作成し、検出結果を確認して、機密情報を取り除いてからサポートに共有します。">
+  <meta property="og:url" content="https://wdt.digital/ja/cases/windows-diagnostic-report-for-tech-support.html">
+  <meta property="og:image" content="https://wdt.digital/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="技術サポート向け Windows 診断レポートの作成 | WDT">
+  <meta name="twitter:description" content="PowerShell で Windows のローカル診断レポートを作成し、検出結果を確認して、機密情報を取り除いてからサポートに共有します。">
+  <meta name="twitter:image" content="https://wdt.digital/assets/social-preview.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "技術サポート向け Windows 診断レポートの作成 | WDT",
+  "description": "PowerShell で Windows のローカル診断レポートを作成し、検出結果を確認して、機密情報を取り除いてからサポートに共有します。",
+  "url": "https://wdt.digital/ja/cases/windows-diagnostic-report-for-tech-support.html",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@id": "https://wdt.digital/#website"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "0x0bug",
+    "url": "https://github.com/0x0bug"
+  }
+}
+  </script>
+</head>
+<body class="route-in">
+<a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+<header class="hdr" data-open="0">
+  <nav class="hdr-in" aria-label="メインナビゲーション">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">WDT</span><span class="brand-name">Windows Diagnostics Toolkit</span></a>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開閉">≡</button>
+    <div class="wnav" id="site-nav"><a href="../">ホーム</a><a href="./">ガイド</a><a href="../download/">ダウンロード</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit" class="gh">GitHub ↗</a><a href="../#quick-start" class="wbtn wbtn--primary nav-run">診断を実行</a></div>
+  </nav>
+</header>
+<nav class="locale-switch" aria-label="サイトの言語"><span>サイトの言語:</span> <a href="../../cases/windows-diagnostic-report-for-tech-support.html" lang="en" hreflang="en">English</a> <a href="../../ru/cases/windows-diagnostic-report-for-tech-support.html" lang="ru" hreflang="ru">Русский</a> <a href="../../de/cases/windows-diagnostic-report-for-tech-support.html" lang="de" hreflang="de">Deutsch</a> <a href="../../es/cases/windows-diagnostic-report-for-tech-support.html" lang="es" hreflang="es">Español</a> <a href="../../fr/cases/windows-diagnostic-report-for-tech-support.html" lang="fr" hreflang="fr">Français</a> <a href="../../pt-br/cases/windows-diagnostic-report-for-tech-support.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="../../zh-cn/cases/windows-diagnostic-report-for-tech-support.html" lang="zh-CN" hreflang="zh-CN">简体中文</a> <a href="windows-diagnostic-report-for-tech-support.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+<main id="main-content">
+<div class="article breadcrumb"><a href="../">ホーム</a><span aria-hidden="true">/</span><a href="./">ガイド</a><span aria-hidden="true">/</span>技術サポート向け Windows 診断レポートの作成 | WDT</div><article class="article">
+<h1>技術サポート向け Windows 診断レポートの作成 | WDT</h1><p class="lead">Windows 10 または 11 のローカル TXT・Markdown レポートを生成し、検出結果を確認して、サポート依頼に関連する機密情報をマスクした情報だけを共有します。</p>
+<p class="article-meta"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3 (プレリリース)</a> · Privacy Mode</p>
+<h2 id="run">1. WDT を入手してレポートを作成</h2><p>検証済みリリース ZIP をダウンロードして展開し、展開先で PowerShell を開いてコマンドを実行します： <a href="../download/">ダウンロード</a></p><div class="panel article-command"><div class="panel-hd"><span class="ttl">PowerShell</span><span class="end"><button type="button" class="wbtn wbtn--mini" data-copy-target="article-command" data-copy-status="article-command-status" data-copy-copied="コピー済み" data-copy-success="PowerShell コマンドをクリップボードにコピーしました。" data-copy-failure="クリップボードにアクセスできません。手動でコピーできるようコマンドを選択しました。" data-copy-empty="コピーできるコマンドがありません。">コピー</button></span></div><pre class="mono-block" id="article-command"><code>pwsh -NoProfile -File .\Invoke-WindowsDiagnostics.ps1 `
+  -All -PrivacyMode -ExportMarkdown</code></pre></div><span id="article-command-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+<p id="windows-powershell-51"><strong>Windows PowerShell 5.1</strong></p><pre><code>powershell.exe -NoProfile -ExecutionPolicy Bypass `
+  -File .\Invoke-WindowsDiagnostics.ps1 `
+  -All -PrivacyMode -ExportMarkdown</code></pre><p>ExecutionPolicy Bypass はその PowerShell プロセスに限って適用されます。コンピューター全体の実行ポリシーは変更されません。</p>
+<h2 id="contents">2. レポートに含まれる項目</h2><p>レポートの冒頭には検出結果の概要があります。重大度は Windows イベントの元のレベルだけでなく、文書化された判定規則に基づきます。</p><div class="diagnostic-grid"><article class="diagnostic-card"><h3>システム</h3><p class="module-selector"><code>-Module System</code></p><p>Windows のバージョンとビルド、ハードウェア、稼働時間、システム情報。</p></article><article class="diagnostic-card"><h3>パフォーマンス</h3><p class="module-selector"><code>-Module Performance</code></p><p>CPU、メモリ、ページファイル、リソース圧迫の指標、主なプロセス。</p></article><article class="diagnostic-card"><h3>ネットワーク</h3><p class="module-selector"><code>-Module Network</code></p><p>アダプター、IP、DNS、DHCP、ルート、ゲートウェイ、プロキシ、接続性。</p></article><article class="diagnostic-card"><h3>セキュリティ</h3><p class="module-selector"><code>-Module Security</code></p><p>Defender、ファイアウォール、Secure Boot、TPM、BitLocker。</p></article><article class="diagnostic-card"><h3>ストレージ</h3><p class="module-selector"><code>-Module Disk</code></p><p>物理ディスク、ボリューム、空き容量、警告しきい値。</p></article><article class="diagnostic-card"><h3>障害</h3><p class="module-selector"><code>-Module Crashes,Events</code></p><p>クラッシュ、ハング、BugCheck、イベントログ、ダンプのメタデータ。</p></article><article class="diagnostic-card"><h3>サービスとスタートアップ</h3><p class="module-selector"><code>-Module Services</code></p><p>サービス、スタートアップ項目、スケジュールタスク。</p></article><article class="diagnostic-card"><h3>更新と時刻</h3><p class="module-selector"><code>-Module Updates,Time</code></p><p>更新、再起動保留の指標、Windows Time サービスの状態。</p></article></div>
+<h2 id="review">3. 効率的なレポートの読み方</h2><ol><li>全体の状態と検出結果の概要から確認します。</li><li>警告やエラーを症状と発生時刻に関連付けます。</li><li>依頼に関係するモジュールの詳細だけを開きます。</li><li>すべての WARN が修正必須ではありません。正常に想定される状態もあります。</li></ol><a href="../../sample-report/">レポートのサンプル（英語）</a><p><a href="../../cases/windows-compare-diagnostic-snapshots.html">JSON スナップショットの比較（英語）</a></p>
+<h2 id="privacy">4. 共有前のプライバシー確認</h2><p>Privacy Mode は一般的なコンピューター名、ユーザー名、プロファイルパス、IP、MAC、SID、GUID、デバイス識別子を同じレポート内で一貫したプレースホルダーに置換します。完全な匿名性を保証するものではありません。</p><ul class="checklist"><li>実際のユーザー名、コンピューター名を検索します。</li><li>アプリとダンプの名前、イベントメッセージ、DNS サフィックス、プロキシホストを確認します。</li><li>資格情報、アクセストークン、プライベートサーバー名、組織固有の情報を削除します。</li><li>レポート全体が不要であれば、関連する部分だけを共有します。</li></ul><div class="callout">未確認のレポートを公開しないでください。単独モジュールの出力は未処理です。Privacy Mode は Invoke-WindowsDiagnostics.ps1 で生成する統合レポートに適用されます。</div>
+<h2 id="support">5. サポート依頼に含める情報</h2><ul><li>Windows のバージョンとビルド。</li><li>実行した正確なコマンド。</li><li>問題が発生した時刻。</li><li>再現手順。</li><li>関連する機密情報を除いた検出結果と詳細。</li><li>WDT のバージョン、リリース、コミット SHA。</li></ul>
+<h2>WDT の限界</h2><p>WDT はレポートをアップロードせず、Windows を自動修復しません。デバッガー、マルウェアスキャナー、メーカーの診断パッケージを置き換えるものではなく、すべてのアプリやハードウェアの障害検出を保証しません。</p>
+<h2>WDT を使わず Windows で同じ情報を確認</h2><p>以下の Windows 標準 PowerShell コマンドは読み取り専用で、WDT なしでも実行できます。</p><pre><code>Get-CimInstance Win32_OperatingSystem |
+  Select-Object Caption,Version,BuildNumber,LastBootUpTime
+Get-CimInstance Win32_ComputerSystem |
+  Select-Object Manufacturer,Model,TotalPhysicalMemory</code></pre><p>Windows ビルドと最終起動時刻は、OS バージョンの疑問と再起動後の障害を区別するために役立ちます。これらのコマンドでは統合レポートや機密情報を除いたレポートは生成されません。コマンドが失敗または不完全な情報を返した場合は、その制約を記録し、正常であると判断しないでください。</p><p><a href="https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-5.1">コンピューター情報の収集に関する Microsoft のドキュメント</a></p>
+<h2>ガイド</h2><div class="related-links"><a href="../../cases/windows-application-crashes.html">アプリケーションのクラッシュログ (英語)</a><a href="../../cases/windows-high-memory-usage.html">メモリ使用量が多い (英語)</a><a href="../../cases/windows-update-pending-reboot.html">Windows Update に再起動が必要な可能性 (英語)</a><a href="../../cases/windows-network-routes.html">予期しないデフォルトルートやプロキシ (英語)</a><a href="./">10 本のガイドをすべて見る</a></div><div class="actions"><a href="../download/" class="button primary">ダウンロード</a><a href="../../sample-report/">レポートのサンプル（英語）</a></div></article>
+</main>
+<footer class="foot"><div class="foot-in"><span class="name">Windows Diagnostics Toolkit</span><span>MIT ライセンス · Microsoft とは提携していません</span></div></footer>
+</body>
+</html>

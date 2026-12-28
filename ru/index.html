@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Diagnostics Toolkit — диагностика Windows через PowerShell</title>
+  <meta name="description" content="Бесплатная диагностика Windows 10 и 11 с открытым кодом: локальные отчёты о системе, сбоях, сети и безопасности без изменения настроек.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#05080b">
+  <link rel="canonical" href="https://wdt.digital/ru/">
+  <link rel="alternate" hreflang="en" href="https://wdt.digital/">
+  <link rel="alternate" hreflang="ru" href="https://wdt.digital/ru/">
+  <link rel="alternate" hreflang="de" href="https://wdt.digital/de/">
+  <link rel="alternate" hreflang="es" href="https://wdt.digital/es/">
+  <link rel="alternate" hreflang="fr" href="https://wdt.digital/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://wdt.digital/pt-br/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wdt.digital/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://wdt.digital/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://wdt.digital/">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/social-preview.svg" type="image/svg+xml">
+  <script src="../assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Windows Diagnostics Toolkit">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Windows Diagnostics Toolkit — диагностика Windows через PowerShell">
+  <meta property="og:description" content="Бесплатная диагностика Windows 10 и 11 с открытым кодом: локальные отчёты о системе, сбоях, сети и безопасности без изменения настроек.">
+  <meta property="og:url" content="https://wdt.digital/ru/">
+  <meta property="og:image" content="https://wdt.digital/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Windows Diagnostics Toolkit — диагностика Windows через PowerShell">
+  <meta name="twitter:description" content="Бесплатная диагностика Windows 10 и 11 с открытым кодом: локальные отчёты о системе, сбоях, сети и безопасности без изменения настроек.">
+  <meta name="twitter:image" content="https://wdt.digital/assets/social-preview.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Windows Diagnostics Toolkit — диагностика Windows через PowerShell",
+  "description": "Бесплатная диагностика Windows 10 и 11 с открытым кодом: локальные отчёты о системе, сбоях, сети и безопасности без изменения настроек.",
+  "url": "https://wdt.digital/ru/",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "https://wdt.digital/#website"
+  },
+  "mainEntity": {
+    "@id": "https://wdt.digital/#software"
+  }
+}
+  </script>
+</head>
+<body class="landing">
+<a class="skip-link" href="#main-content">К основному содержимому</a>
+<header class="hdr" data-open="0">
+  <nav class="hdr-in" aria-label="Основная навигация">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">WDT</span><span class="brand-name">Windows Diagnostics Toolkit</span></a>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть или закрыть меню">≡</button>
+    <div class="wnav" id="site-nav"><a href="./">Главная</a><a href="cases/">Руководства</a><a href="download/">Скачать</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit" class="gh">GitHub ↗</a><a href="#quick-start" class="wbtn wbtn--primary nav-run">Запустить диагностику</a></div>
+  </nav>
+</header>
+<nav class="locale-switch" aria-label="Язык сайта"><span>Язык сайта:</span> <a href="../" lang="en" hreflang="en">English</a> <a href="./" lang="ru" hreflang="ru" aria-current="page">Русский</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../es/" lang="es" hreflang="es">Español</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="../zh-cn/" lang="zh-CN" hreflang="zh-CN">简体中文</a> <a href="../ja/" lang="ja" hreflang="ja">日本語</a></nav>
+<main id="main-content">
+  <div class="hero-shell"><section class="sec hero" id="wdt-hero" aria-labelledby="hero-title">
+    <div class="hero-copy"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3" class="release-badge">v0.2.0-beta.3 <span>Примечания к релизу (англ.) ↗</span></a>
+      <h1 class="h-display" id="hero-title">Диагностика Windows <span>через PowerShell.</span></h1>
+      <p class="lede">Бесплатная утилита с открытым кодом для Windows 10 и 11. Собирает сведения о состоянии системы, сети и недавних сбоях в локальный отчёт, не изменяя настройки. Установка и дополнительные среды выполнения не нужны.</p>
+      <div class="hero-actions"><a href="#quick-start" class="wbtn wbtn--primary">Запустить диагностику ↓</a><a href="../sample-report/" class="wbtn">Пример отчёта (англ.) ↗</a></div>
+      <ul class="trust-line"><li>Windows 10 / 11</li><li>PowerShell 5.1 / 7+</li><li>Отчёты хранятся локально</li></ul>
+    </div>
+    <figure class="hero-report panel real-shot"><div class="panel-hd"><span class="ttl">WDT</span><span class="end">англ.</span></div><a href="../assets/tui-wide-real.png"><img width="1540" height="748" src="../assets/tui-wide-real.png" alt="Демонстрация интерфейса (WDT)"></a></figure>
+  </section></div>
+  <div class="band start-band"><section class="sec" id="quick-start" aria-labelledby="start-title">
+    <h2 id="start-title">Быстрый старт</h2><div class="run-methods">
+      <article class="panel run-method run-method--primary"><div class="panel-hd"><h3 class="ttl">Запуск из PowerShell</h3><span class="end">Одна команда</span></div><div class="run-method-body"><div class="command-bar"><pre class="mono-block" id="quick-command"><code>irm https://wdt.digital/run.ps1 | iex</code></pre><button type="button" class="wbtn wbtn--mini" data-copy-target="quick-command" data-copy-status="quick-command-status" data-copy-copied="Скопировано" data-copy-success="Команда PowerShell скопирована в буфер обмена." data-copy-failure="Нет доступа к буферу обмена. Команда выделена для ручного копирования." data-copy-empty="Нет команды для копирования.">Копировать</button></div><span id="quick-command-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span><p class="warning-note"><span class="wtag" data-k="warn">[!]</span> Команда скачивает и выполняет скрипт run.ps1 с wdt.digital. Запускайте только если доверяете источнику; на управляемых или чувствительных системах сначала изучите код.</p></div></article>
+      <article class="panel run-method run-method--release"><div class="panel-hd"><h3 class="ttl">ZIP · v0.2.0-beta.3</h3><span class="end">Ручная проверка</span></div><div class="run-method-body"><p>Проверьте контрольную сумму SHA-256 архива, затем распакуйте его и запустите Invoke-WindowsDiagnostics.ps1.</p><div class="release-links"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip" class="wbtn">Скачать ZIP</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip.sha256">Файл SHA-256</a></div><p class="hash-value"><span class="wtag" data-k="ok">SHA-256</span> 3d8072b9d855699790e11239806be7fe4c1da21fd0ef9e907b4558802c339f16</p></div></article>
+    </div>
+    <p class="note"><a href="download/">Скачать, проверить и запустить WDT вручную</a> · <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/scripts/bootstrap/run.ps1">Исходный код загрузочного скрипта</a></p>
+    <div class="run-details"><details><summary>Исходный код загрузочного скрипта</summary><pre><code>irm https://wdt.digital/run.ps1 -OutFile .\wdt-run.ps1
+notepad .\wdt-run.ps1
+.\wdt-run.ps1</code></pre></details><details><summary>Целостность релиза</summary><pre><code>$expected = &#x27;3d8072b9d855699790e11239806be7fe4c1da21fd0ef9e907b4558802c339f16&#x27;
+(Get-FileHash .\windows-diagnostics-toolkit-v0.2.0-beta.3.zip -Algorithm SHA256).Hash.ToLowerInvariant() -eq $expected</code></pre><p>Совпадение SHA-256 подтверждает соответствие байтов опубликованной контрольной сумме, но не личность автора. Проверка ZIP не подтверждает подлинность кода загрузчика до выполнения через iex.</p></details></div>
+  </section></div>
+  <section class="sec" id="try"><h2>Демонстрация интерфейса</h2><p class="lede">WDT имеет англоязычный интерфейс и формирует отчёты на английском с возможными локализованными сообщениями Windows. В интерактивной демонстрации в браузере можно выбрать модули и имитировать сбор; реальная диагностика не запускается.</p><p><a href="../#try" class="wbtn">Открыть интерактивную демонстрацию (англ.) ↗</a></p><div class="real-shots"><figure class="real-shot"><a href="../assets/tui-wide-real.png"><img src="../assets/tui-wide-real.png" width="1540" height="748" loading="lazy" decoding="async" alt="Демонстрация интерфейса · WDT"></a></figure><figure class="real-shot"><a href="../assets/tui-result-real.png"><img src="../assets/tui-result-real.png" width="1538" height="747" loading="lazy" decoding="async" alt="Пример отчёта (англ.)"></a></figure></div></section>
+  <div class="band"><section class="sec automation"><div><h2>Командная строка и автоматизация</h2><p class="lede">Выбирайте модули, сохраняйте снимки и пишите отчёты в нужную папку из PowerShell.</p></div><pre><code>.\Invoke-WindowsDiagnostics.ps1 -All -PrivacyMode -ExportMarkdown
+.\Invoke-WindowsDiagnostics.ps1 -Module System,Network -OutputDirectory .\Reports</code></pre><nav class="automation-links"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/docs/usage.md">Команды и параметры (англ.)</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/docs/usage.md#structured-snapshots-and-offline-comparison">Сравнить снимки JSON (англ.)</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/docs/usage.md#incident-investigation-by-symptom-and-time">Исследовать сбой по времени (англ.)</a></nav></section></div>
+  <section class="sec" id="checks"><h2>Что проверяет WDT</h2><div class="diagnostic-grid"><article class="diagnostic-card"><h3>Система</h3><p class="module-selector"><code>-Module System</code></p><p>Версия и сборка Windows, оборудование, время работы и сведения о системе.</p></article><article class="diagnostic-card"><h3>Производительность</h3><p class="module-selector"><code>-Module Performance</code></p><p>CPU, память, файл подкачки, признаки нехватки ресурсов и наиболее активные процессы.</p></article><article class="diagnostic-card"><h3>Сеть</h3><p class="module-selector"><code>-Module Network</code></p><p>Адаптеры, IP, DNS, DHCP, маршруты, шлюзы, прокси и доступность.</p></article><article class="diagnostic-card"><h3>Безопасность</h3><p class="module-selector"><code>-Module Security</code></p><p>Defender, брандмауэр, Secure Boot, TPM и BitLocker.</p></article><article class="diagnostic-card"><h3>Хранилище</h3><p class="module-selector"><code>-Module Disk</code></p><p>Физические диски, тома, свободное место и пороги предупреждений.</p></article><article class="diagnostic-card"><h3>Сбои</h3><p class="module-selector"><code>-Module Crashes,Events</code></p><p>Аварийные завершения, зависания, BugCheck, журнал событий и метаданные дампов.</p></article><article class="diagnostic-card"><h3>Службы и автозагрузка</h3><p class="module-selector"><code>-Module Services</code></p><p>Службы, записи автозагрузки и запланированные задачи.</p></article><article class="diagnostic-card"><h3>Обновления и время</h3><p class="module-selector"><code>-Module Updates,Time</code></p><p>Обновления, признаки ожидающей перезагрузки и состояние службы времени Windows.</p></article></div></section>
+  <section class="sec findings"><div><h2>Как классифицируются результаты</h2><p class="lede">В начале отчёта находится сводка. Уровень важности определяется документированными правилами, а не только уровнем события Windows.</p><p class="note"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/docs/usage.md#findings-and-exit-codes">Правила классификации (англ.)</a></p></div><ul class="list findings-list"><li>Одиночное событие Critical или Error само по себе не является проблемой.</li><li>ERROR обозначает серьёзные результаты, например критическую нехватку памяти или повторные недавние BugCheck; ошибки самого сбора показываются отдельно.</li><li>Auto + Stopped — неопределённое состояние: службы с запуском по триггеру часто простаивают.</li><li>Повторяющиеся события группируются с количеством, первой и последней отметками времени.</li></ul></section>
+  <div class="band" id="privacy"><section class="sec split"><div><h2>Режим приватности (Privacy Mode)</h2><p class="prose">Подготовьте отчёт для передачи. Распространённые идентификаторы компьютера, пользователя и сети заменяются типизированными маркерами.</p><dl class="claims"><div class="claim"><dt><span class="wtag" data-k="ok">[x]</span> Только чтение</dt><dd>Сбор состояния без изменения конфигурации Windows.</dd></div><div class="claim"><dt><span class="wtag" data-k="ok">[x]</span> Без телеметрии</dt><dd>Нет механизма отслеживания или удалённой отправки результатов.</dd></div><div class="claim"><dt><span class="wtag" data-k="ok">[x]</span> Проверяемость</dt><dd>Исходный код, тесты и политика безопасности открыты.</dd></div></dl></div><div><div class="diff"><div><pre>ComputerName : <span class="was">DESKTOP-4F1QK</span>
+UserName     : <span class="was">user.example</span>
+IPv4Address  : <span class="was">192.0.2.24</span>
+MacAddress   : <span class="was">00-00-5E-00-53-01</span></pre></div><div><pre>ComputerName : <span class="now">&lt;HOST-1&gt;</span>
+UserName     : <span class="now">&lt;USER-1&gt;</span>
+IPv4Address  : <span class="now">&lt;IP-1&gt;</span>
+MacAddress   : <span class="now">&lt;MAC-1&gt;</span></pre></div></div><p class="warning-note"><span class="wtag" data-k="warn">[!]</span> Названия программ, имена дампов и сообщения журнала событий могут содержать чувствительные сведения. Проверяйте каждый отчёт перед передачей.</p></div></section></div>
+  <section class="sec" id="guides"><div class="sec-hd"><h2>Руководства</h2><a href="cases/">Все 10 руководств ↗</a></div><p class="note">Руководство по созданию отчёта переведено. Остальные технические статьи пока доступны на английском.</p><div class="guide-grid"><article class="guide-card"><h3>Диагностический отчёт для техподдержки</h3><p>Создайте обезличенный отчёт TXT и Markdown для обращения в поддержку.</p><a href="cases/windows-diagnostic-report-for-tech-support.html">Открыть ↗</a></article><article class="guide-card"><h3>Высокое потребление памяти</h3><p>Сравните свободную память, использование файла подкачки и наиболее ресурсоёмкие процессы.</p><a href="../cases/windows-high-memory-usage.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Журналы сбоев приложений</h3><p>Проверьте повторные ошибки, зависания, BugCheck и метаданные дампов.</p><a href="../cases/windows-application-crashes.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Сравнение до и после изменений</h3><p>Создайте два структурированных снимка и сравните их офлайн.</p><a href="../cases/windows-compare-diagnostic-snapshots.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Неожиданная перезагрузка Windows</h3><p>Соберите события перезагрузки, сбоев и обновлений за нужный период.</p><a href="../cases/windows-investigate-unexpected-restart.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Неожиданный маршрут или прокси</h3><p>Сравните метрики маршрутов, шлюзы, DNS, DHCP и прокси.</p><a href="../cases/windows-network-routes.html">Открыть (англ.) ↗</a></article></div></section>
+  <div class="band"><section class="sec" id="faq"><h2>Частые вопросы</h2><div class="faq"><details><summary><span class="q">?</span>Нужны ли права администратора?</summary><p>Для стандартного сбора нет. Без повышения прав некоторые источники Windows предоставляют меньше сведений; WDT указывает недоступные данные и по возможности продолжает работу.</p></details><details><summary><span class="q">?</span>Меняет ли WDT настройки системы?</summary><p>Нет. Диагностические модули собирают состояние, не изменяя службы, реестр, брандмауэр или сеть.</p></details><details><summary><span class="q">?</span>Где хранятся отчёты?</summary><p>Интерактивный режим по умолчанию пишет в .\WindowsDiagnosticsReports. Командная строка пишет в текущую папку, если не указан -OutputDirectory.</p></details><details><summary><span class="q">?</span>Что скрывает Privacy Mode?</summary><p>Распространённые идентификаторы компьютера, пользователя, сети и устройств заменяются маркерами. Названия программ и дампов, а также произвольный чувствительный текст событий могут остаться.</p></details><details><summary><span class="q">?</span>Означает ли WARN, что сбор завершился с ошибкой?</summary><p>Нет. WARN отмечает результат, который стоит проверить. Ошибки выполнения модулей показываются отдельно и могут приводить к ненулевому коду завершения.</p></details></div></section></div>
+  <section class="sec trust-block"><div><h2>Открытый код, доступный для проверки</h2><p>WDT поддерживает 0x0bug. Перед использованием в управляемой среде изучите исходный код, тесты, политику безопасности и историю релизов.</p></div><nav class="trust-links"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit">Исходный код</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">Релизы</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/actions">CI</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/SECURITY.md">Безопасность</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/issues/new/choose">Задачи</a></nav></section>
+  <section class="sec"><div class="cta"><h2>Запустить диагностику</h2><div class="row"><a href="#quick-start" class="wbtn wbtn--primary">Запустить диагностику</a><a href="download/" class="wbtn">Скачать</a></div></div></section>
+</main>
+<footer class="foot"><div class="foot-in"><span class="name">Windows Diagnostics Toolkit</span><span>Лицензия MIT · проект не связан с Microsoft</span></div></footer>
+</body>
+</html>

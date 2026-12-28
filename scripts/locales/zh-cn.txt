@@ -1,0 +1,99 @@
+language	简体中文
+switch	网站语言
+home	首页
+guides	故障排查指南
+download	下载
+skip	跳转至主要内容
+nav	主要导航
+toggle	展开或收起导航
+title_home	Windows Diagnostics Toolkit：使用 PowerShell 诊断 Windows
+desc_home	适用于 Windows 10 和 11 的免费开源诊断工具。收集系统状态、崩溃、网络和安全信息，生成本地报告，不修改系统配置。
+title_download	下载 Windows Diagnostics Toolkit (WDT)
+desc_download	通过一条 PowerShell 命令启动 WDT，或下载 Beta 版本 ZIP 压缩包，验证 SHA-256 校验值后手动运行。
+title_guides	Windows 诊断与故障排查指南 | WDT
+desc_guides	适用于 Windows 10 和 11 的实用故障排查指南，涵盖崩溃、内存、磁盘、防火墙、更新、时间同步和网络。
+title_support	生成 Windows 技术支持诊断报告 | WDT
+desc_support	使用 PowerShell 生成本地 Windows 诊断报告，查看检查结果，并在提交给技术支持前移除敏感信息。
+hero_a	Windows 诊断
+hero_b	使用 PowerShell。
+hero_lead	面向 Windows 10 和 11 的免费开源诊断工具。收集系统健康状况、网络设置和近期故障，生成本地支持报告，不修改系统配置。无需安装程序或额外运行环境。
+run	运行诊断
+sample	查看示例报告（英文）
+local	报告保存在本地
+release	发行说明（英文）
+beta	预发行版本
+quick	快速开始
+runps	在 PowerShell 中运行
+fast	一条命令
+warn	此命令从 wdt.digital 下载并执行 run.ps1。仅在信任来源时运行；在受管理或敏感系统上，请先检查源代码。
+verified	手动验证
+manual	验证压缩包的 SHA-256 校验值，解压后运行 Invoke-WindowsDiagnostics.ps1。
+zip	下载 ZIP
+checksum	SHA-256 文件
+more	下载、验证并手动运行 WDT
+inspect	查看启动脚本源代码
+release_integrity	发行包完整性
+integrity	SHA-256 匹配说明下载的字节与已发布的校验值一致，但不能证明作者身份。ZIP 校验值不能验证通过 iex 执行前的启动脚本。
+copy	复制
+copied	已复制
+copy_ok	PowerShell 命令已复制到剪贴板。
+copy_fail	无法访问剪贴板，已选中命令供手动复制。
+copy_empty	没有可复制的命令。
+demo	界面预览
+demo_text	WDT 的界面和报告使用英语，其中可能包含本地化的 Windows 消息。浏览器中的互动演示可选择模块并模拟收集过程，不会运行实际诊断。
+demo_link	打开互动演示（英文）
+automation	命令行与自动化
+automation_intro	通过 PowerShell 选择模块、收集快照并将报告写入指定目录。
+usage	命令与参数（英文）
+compare	比较 JSON 快照（英文）
+incident	按时间调查故障（英文）
+checks	WDT 检查哪些内容
+modules	系统~Windows 版本和内部版本号、硬件、运行时间及系统背景信息。||性能~CPU、内存、页面文件、资源压力指标和主要进程。||网络~适配器、IP、DNS、DHCP、路由、网关、代理与可达性。||安全~Defender、防火墙、Secure Boot、TPM 和 BitLocker。||存储~物理磁盘、卷、可用空间和告警阈值。||故障~崩溃、无响应、BugCheck、事件日志和转储元数据。||服务与启动~服务、启动项和计划任务。||更新与时间~更新、待重启指标和 Windows 时间服务状态。
+summary	检查结果如何分类
+summary_text	每份报告都以结果摘要开头。严重程度依据已记录的信号规则，而非仅凭 Windows 事件的原始级别。
+summary_items	单条 Critical 或 Error 事件本身并不构成检查结果。||ERROR 表示严重问题，例如内存极度不足或近期反复发生 BugCheck；模块执行失败另行报告。||仅 Auto + Stopped 属于不确定状态，按触发器启动的服务可能正常处于空闲状态。||重复事件按次数及首次、末次时间戳归组。
+classification	分类规则（英文）
+privacy	隐私模式（Privacy Mode）
+privacy_intro	为分享报告做好准备：常见的计算机、用户和网络标识符会被带类型的占位符替换。
+privacy_warning	程序名称、转储文件名以及事件日志消息仍可能包含敏感信息。共享前请逐一检查报告。
+claims	只读~收集状态而不修改 Windows 配置。||无遥测~不跟踪用户，也不远程收集报告。||可审计~源代码、测试及安全策略公开。
+faq	常见问题
+questions	是否需要管理员权限？~标准收集不需要。未提升权限时，部分 Windows 数据源提供的信息较少；WDT 会标明无法获取的数据并尽可能继续。||WDT 会改变系统配置吗？~不会。诊断模块收集状态，不修改服务、注册表、防火墙或网络配置。||报告保存在何处？~交互界面默认写入 .\WindowsDiagnosticsReports；命令行模式默认写入当前目录，除非指定 -OutputDirectory。||Privacy Mode 会移除哪些信息？~替换常见计算机、用户、网络及设备标识符。程序名称、转储文件名和事件日志中的任意敏感文本仍可能保留。||WARN 是否意味着收集失败？~不是。WARN 标记值得检查的状态，模块执行失败会单独报告，并可能导致非零退出码。
+trust	开源且可检查
+trust_text	WDT 由 0x0bug 维护。在受管理环境使用前，请检查源代码、测试、安全策略和发行历史。
+trust_links	源代码||发行版本||CI||安全||问题反馈
+footer	MIT 许可证 · 与 Microsoft 无关联
+guide_intro	选择故障现象，查看 PowerShell 命令和需要核实的信息。
+guide_notice	技术支持报告指南已有中文翻译。其余技术文章暂时仅提供英文版本。
+english	英文
+open	打开
+all_guides	查看全部 10 篇指南
+guide_cards	生成技术支持诊断报告~生成隐藏常见标识符的 TXT 和 Markdown 报告，用于技术支持请求。||应用程序崩溃日志~核实反复故障、无响应、BugCheck 和转储元数据。||内存占用过高~比较可用内存、页面文件和资源消耗最多的进程。||Windows 更新可能需要重启~检查已安装更新、重启指标和更新服务。||磁盘空间不足或健康状态不明~检查物理磁盘状态、可用空间和告警阈值。||Windows 防火墙配置文件已禁用~结合 Defender 和 Secure Boot 检查 Domain、Private 和 Public 状态。||Windows 时间服务已停止~检查 W32Time、启动类型、时钟值及时间源。||异常默认路由或代理~比较路由跃点数、网关、DNS、DHCP 和代理。||比较变更前后的诊断状态~生成两份结构化快照并离线比较。||Windows 意外重启~收集指定时间范围内的重启、故障和更新信息。
+download_lead	WDT 可在 Windows 10 和 11 上使用 Windows PowerShell 5.1 或 PowerShell 7，无需安装程序、包管理器或代理。
+download_fast	打开 PowerShell 并执行官方启动脚本。仅在信任来源时使用。
+download_warn	此命令从 wdt.digital 下载并执行当前启动脚本。发行包的校验值无法在执行前验证此脚本。在受管理或敏感电脑上，请检查代码或使用下方手动下载方式。
+download_verify	从同一个带标签的 GitHub 发行版本下载两个文件。将 ZIP 哈希与已发布的值比较；如果不一致，请勿解压或运行 ZIP。
+download_local	生成本地报告
+download_extract	解压已验证的 ZIP，在解压目录中打开 PowerShell 并启动交互界面：
+download_cli	如需生成不进行外部网络探测的命令行支持报告：
+download_policy	受管理电脑的脚本执行受到限制时，请遵循已批准的策略，而不是修改系统级设置。标准用户也可收集数据，但部分来源提供的信息可能较少。报告在本地保存；提交前请检查。
+download_next	下一步
+support_intro	为 Windows 10 或 11 生成本地 TXT 和 Markdown 报告，查看结果摘要，仅向技术支持提供相关且已处理敏感信息的证据。
+support_run	获取 WDT 并生成报告
+support_run_text	下载并解压已验证的发行 ZIP，在解压目录中打开 PowerShell 并执行命令：
+support_bypass	ExecutionPolicy Bypass 参数仅对该 PowerShell 进程有效，不会改变计算机的全局执行策略。
+support_contents	报告内容
+support_read	有效阅读报告
+support_read_items	先查看总状态和结果摘要。||将警告和错误与故障现象及发生时间关联。||仅查看与支持请求相关的模块详情。||并非每个 WARN 都必须修复，某些系统上的状态属于正常现象。
+support_privacy	分享前检查隐私
+support_privacy_text	Privacy Mode 将常见计算机名、用户名、用户配置文件路径、IP、MAC、SID、GUID 和设备标识符替换为在单份报告中稳定的占位符，但不保证完全匿名。
+support_privacy_items	搜索真实用户名和计算机名。||检查应用和转储名称、事件消息、DNS 后缀和代理主机。||删除凭据、访问令牌、内部服务器名称和组织特有信息。||不需要整个报告时，只分享相关片段。
+support_raw	不要公开未经审查的报告。单独模块输出为原始数据；Privacy Mode 适用于 Invoke-WindowsDiagnostics.ps1 生成的合并报告。
+support_attach	向支持请求附上哪些信息
+support_attach_items	Windows 版本和内部版本号。||实际执行的完整命令。||故障发生时间。||复现步骤。||相关且已去除敏感信息的检查结果和详情。||WDT 版本、发行版或提交 SHA。
+support_limits	WDT 的局限
+support_limits_text	WDT 不会上传报告，不会自动修复 Windows，也不能替代调试器、恶意软件扫描器或硬件厂商诊断工具，无法保证发现所有应用和硬件故障。
+support_native	不使用 WDT 也可以检查相同证据
+support_native_text	以下 Windows 内置 PowerShell 命令采用只读方式，无需 WDT 即可运行。
+support_native_interpret	Windows 内部版本号和上次启动时间有助于区分系统版本问题与重启后的故障。这些命令不会生成合并或经隐私处理的报告。若命令失败或返回不完整数据，应记录局限而非直接认为系统正常。
+support_ms	Microsoft 关于收集计算机信息的文档

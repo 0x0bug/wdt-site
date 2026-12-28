@@ -121,15 +121,15 @@
       const text = target?.textContent?.replace(/^PS>\s?/gm, '').trim();
 
       if (!text) {
-        announce(status, `No ${copyLabel.toLowerCase()} is available to copy.`);
+        announce(status, button.getAttribute('data-copy-empty') || `No ${copyLabel.toLowerCase()} is available to copy.`);
         return;
       }
 
       try {
         await navigator.clipboard.writeText(text);
-        announce(status, `${copyLabel} copied to the clipboard.`);
+        announce(status, button.getAttribute('data-copy-success') || `${copyLabel} copied to the clipboard.`);
         window.clearTimeout(feedbackTimer);
-        button.textContent = 'COPIED';
+        button.textContent = button.getAttribute('data-copy-copied') || 'COPIED';
         button.classList.add('is-copied');
         feedbackTimer = window.setTimeout(() => {
           button.textContent = originalLabel;
@@ -141,7 +141,7 @@
         const selection = window.getSelection();
         selection?.removeAllRanges();
         selection?.addRange(range);
-        announce(status, `Clipboard access failed. The ${copyLabel.toLowerCase()} is selected for manual copying.`);
+        announce(status, button.getAttribute('data-copy-failure') || `Clipboard access failed. The ${copyLabel.toLowerCase()} is selected for manual copying.`);
       }
     });
   });

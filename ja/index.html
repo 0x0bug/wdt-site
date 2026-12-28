@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Diagnostics Toolkit：PowerShell による Windows 診断</title>
+  <meta name="description" content="Windows 10・11 向け無料のオープンソース診断ツール。設定を変更せず、システム、クラッシュ、ネットワーク、セキュリティのローカルレポートを作成します。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#05080b">
+  <link rel="canonical" href="https://wdt.digital/ja/">
+  <link rel="alternate" hreflang="en" href="https://wdt.digital/">
+  <link rel="alternate" hreflang="ru" href="https://wdt.digital/ru/">
+  <link rel="alternate" hreflang="de" href="https://wdt.digital/de/">
+  <link rel="alternate" hreflang="es" href="https://wdt.digital/es/">
+  <link rel="alternate" hreflang="fr" href="https://wdt.digital/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://wdt.digital/pt-br/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wdt.digital/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://wdt.digital/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://wdt.digital/">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/social-preview.svg" type="image/svg+xml">
+  <script src="../assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Windows Diagnostics Toolkit">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Windows Diagnostics Toolkit：PowerShell による Windows 診断">
+  <meta property="og:description" content="Windows 10・11 向け無料のオープンソース診断ツール。設定を変更せず、システム、クラッシュ、ネットワーク、セキュリティのローカルレポートを作成します。">
+  <meta property="og:url" content="https://wdt.digital/ja/">
+  <meta property="og:image" content="https://wdt.digital/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Windows Diagnostics Toolkit：PowerShell による Windows 診断">
+  <meta name="twitter:description" content="Windows 10・11 向け無料のオープンソース診断ツール。設定を変更せず、システム、クラッシュ、ネットワーク、セキュリティのローカルレポートを作成します。">
+  <meta name="twitter:image" content="https://wdt.digital/assets/social-preview.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Windows Diagnostics Toolkit：PowerShell による Windows 診断",
+  "description": "Windows 10・11 向け無料のオープンソース診断ツール。設定を変更せず、システム、クラッシュ、ネットワーク、セキュリティのローカルレポートを作成します。",
+  "url": "https://wdt.digital/ja/",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@id": "https://wdt.digital/#website"
+  },
+  "mainEntity": {
+    "@id": "https://wdt.digital/#software"
+  }
+}
+  </script>
+</head>
+<body class="landing">
+<a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+<header class="hdr" data-open="0">
+  <nav class="hdr-in" aria-label="メインナビゲーション">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">WDT</span><span class="brand-name">Windows Diagnostics Toolkit</span></a>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開閉">≡</button>
+    <div class="wnav" id="site-nav"><a href="./">ホーム</a><a href="cases/">ガイド</a><a href="download/">ダウンロード</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit" class="gh">GitHub ↗</a><a href="#quick-start" class="wbtn wbtn--primary nav-run">診断を実行</a></div>
+  </nav>
+</header>
+<nav class="locale-switch" aria-label="サイトの言語"><span>サイトの言語:</span> <a href="../" lang="en" hreflang="en">English</a> <a href="../ru/" lang="ru" hreflang="ru">Русский</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../es/" lang="es" hreflang="es">Español</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="../zh-cn/" lang="zh-CN" hreflang="zh-CN">简体中文</a> <a href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+<main id="main-content">
+  <div class="hero-shell"><section class="sec hero" id="wdt-hero" aria-labelledby="hero-title">
+    <div class="hero-copy"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3" class="release-badge">v0.2.0-beta.3 <span>リリースノート（英語） ↗</span></a>
+      <h1 class="h-display" id="hero-title">Windows の診断 <span>PowerShell で。</span></h1>
+      <p class="lede">Windows 10・11 向けの無料オープンソースツールです。設定を変更せず、システムの状態、ネットワーク設定、最近の障害をローカルのサポートレポートにまとめます。インストールや追加のランタイムは不要です。</p>
+      <div class="hero-actions"><a href="#quick-start" class="wbtn wbtn--primary">診断を実行 ↓</a><a href="../sample-report/" class="wbtn">レポートのサンプル（英語） ↗</a></div>
+      <ul class="trust-line"><li>Windows 10 / 11</li><li>PowerShell 5.1 / 7+</li><li>レポートはローカル保存</li></ul>
+    </div>
+    <figure class="hero-report panel real-shot"><div class="panel-hd"><span class="ttl">WDT</span><span class="end">英語</span></div><a href="../assets/tui-wide-real.png"><img width="1540" height="748" src="../assets/tui-wide-real.png" alt="インターフェースのプレビュー (WDT)"></a></figure>
+  </section></div>
+  <div class="band start-band"><section class="sec" id="quick-start" aria-labelledby="start-title">
+    <h2 id="start-title">クイックスタート</h2><div class="run-methods">
+      <article class="panel run-method run-method--primary"><div class="panel-hd"><h3 class="ttl">PowerShell から実行</h3><span class="end">コマンド1つ</span></div><div class="run-method-body"><div class="command-bar"><pre class="mono-block" id="quick-command"><code>irm https://wdt.digital/run.ps1 | iex</code></pre><button type="button" class="wbtn wbtn--mini" data-copy-target="quick-command" data-copy-status="quick-command-status" data-copy-copied="コピー済み" data-copy-success="PowerShell コマンドをクリップボードにコピーしました。" data-copy-failure="クリップボードにアクセスできません。手動でコピーできるようコマンドを選択しました。" data-copy-empty="コピーできるコマンドがありません。">コピー</button></div><span id="quick-command-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span><p class="warning-note"><span class="wtag" data-k="warn">[!]</span> このコマンドは wdt.digital から run.ps1 をダウンロードして実行します。配布元を信頼できる場合にのみ実行し、管理対象や機密性の高いシステムでは事前にコードを確認してください。</p></div></article>
+      <article class="panel run-method run-method--release"><div class="panel-hd"><h3 class="ttl">ZIP · v0.2.0-beta.3</h3><span class="end">手動で検証</span></div><div class="run-method-body"><p>アーカイブの SHA-256 チェックサムを確認し、展開して Invoke-WindowsDiagnostics.ps1 を実行します。</p><div class="release-links"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip" class="wbtn">ZIP をダウンロード</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip.sha256">SHA-256 ファイル</a></div><p class="hash-value"><span class="wtag" data-k="ok">SHA-256</span> 3d8072b9d855699790e11239806be7fe4c1da21fd0ef9e907b4558802c339f16</p></div></article>
+    </div>
+    <p class="note"><a href="download/">WDT をダウンロード、検証して手動で実行</a> · <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/scripts/bootstrap/run.ps1">起動スクリプトのソース</a></p>
+    <div class="run-details"><details><summary>起動スクリプトのソース</summary><pre><code>irm https://wdt.digital/run.ps1 -OutFile .\wdt-run.ps1
+notepad .\wdt-run.ps1
+.\wdt-run.ps1</code></pre></details><details><summary>リリースの整合性</summary><pre><code>$expected = &#x27;3d8072b9d855699790e11239806be7fe4c1da21fd0ef9e907b4558802c339f16&#x27;
+(Get-FileHash .\windows-diagnostics-toolkit-v0.2.0-beta.3.zip -Algorithm SHA256).Hash.ToLowerInvariant() -eq $expected</code></pre><p>SHA-256 が一致することはバイト列が公開済みのチェックサムと一致することを確認するもので、作者の身元を証明するものではありません。ZIP のチェックサムでは iex で実行する前の起動スクリプトを認証できません。</p></details></div>
+  </section></div>
+  <section class="sec" id="try"><h2>インターフェースのプレビュー</h2><p class="lede">WDT のインターフェースとレポートは英語です。一部に Windows がローカライズしたメッセージが含まれる場合があります。ブラウザー内のインタラクティブデモではモジュールを選び、収集をシミュレートできますが、実際の診断は行いません。</p><p><a href="../#try" class="wbtn">インタラクティブデモを開く（英語） ↗</a></p><div class="real-shots"><figure class="real-shot"><a href="../assets/tui-wide-real.png"><img src="../assets/tui-wide-real.png" width="1540" height="748" loading="lazy" decoding="async" alt="インターフェースのプレビュー · WDT"></a></figure><figure class="real-shot"><a href="../assets/tui-result-real.png"><img src="../assets/tui-result-real.png" width="1538" height="747" loading="lazy" decoding="async" alt="レポートのサンプル（英語）"></a></figure></div></section>
+  <div class="band"><section class="sec automation"><div><h2>コマンドラインと自動化</h2><p class="lede">PowerShell でモジュールを選択し、スナップショットを取得して指定のフォルダーにレポートを保存できます。</p></div><pre><code>.\Invoke-WindowsDiagnostics.ps1 -All -PrivacyMode -ExportMarkdown
+.\Invoke-WindowsDiagnostics.ps1 -Module System,Network -OutputDirectory .\Reports</code></pre><nav class="automation-links"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/docs/usage.md">コマンドとパラメーター（英語）</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/docs/usage.md#structured-snapshots-and-offline-comparison">JSON スナップショットの比較（英語）</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/docs/usage.md#incident-investigation-by-symptom-and-time">時刻を指定したインシデント調査（英語）</a></nav></section></div>
+  <section class="sec" id="checks"><h2>WDT のチェック項目</h2><div class="diagnostic-grid"><article class="diagnostic-card"><h3>システム</h3><p class="module-selector"><code>-Module System</code></p><p>Windows のバージョンとビルド、ハードウェア、稼働時間、システム情報。</p></article><article class="diagnostic-card"><h3>パフォーマンス</h3><p class="module-selector"><code>-Module Performance</code></p><p>CPU、メモリ、ページファイル、リソース圧迫の指標、主なプロセス。</p></article><article class="diagnostic-card"><h3>ネットワーク</h3><p class="module-selector"><code>-Module Network</code></p><p>アダプター、IP、DNS、DHCP、ルート、ゲートウェイ、プロキシ、接続性。</p></article><article class="diagnostic-card"><h3>セキュリティ</h3><p class="module-selector"><code>-Module Security</code></p><p>Defender、ファイアウォール、Secure Boot、TPM、BitLocker。</p></article><article class="diagnostic-card"><h3>ストレージ</h3><p class="module-selector"><code>-Module Disk</code></p><p>物理ディスク、ボリューム、空き容量、警告しきい値。</p></article><article class="diagnostic-card"><h3>障害</h3><p class="module-selector"><code>-Module Crashes,Events</code></p><p>クラッシュ、ハング、BugCheck、イベントログ、ダンプのメタデータ。</p></article><article class="diagnostic-card"><h3>サービスとスタートアップ</h3><p class="module-selector"><code>-Module Services</code></p><p>サービス、スタートアップ項目、スケジュールタスク。</p></article><article class="diagnostic-card"><h3>更新と時刻</h3><p class="module-selector"><code>-Module Updates,Time</code></p><p>更新、再起動保留の指標、Windows Time サービスの状態。</p></article></div></section>
+  <section class="sec findings"><div><h2>検出結果の分類方法</h2><p class="lede">レポートの冒頭には検出結果の概要があります。重大度は Windows イベントの元のレベルだけでなく、文書化された判定規則に基づきます。</p><p class="note"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/docs/usage.md#findings-and-exit-codes">分類ルール（英語）</a></p></div><ul class="list findings-list"><li>Critical または Error イベントが1件だけでは、それ自体で検出結果になりません。</li><li>ERROR はメモリの深刻な不足や最近の BugCheck の繰り返しなど、重大な結果を示します。実行失敗は別に報告されます。</li><li>Auto + Stopped だけでは判断できません。トリガー開始サービスが通常どおり待機していることがあります。</li><li>繰り返し発生したイベントを件数、最初と最後のタイムスタンプで集約します。</li></ul></section>
+  <div class="band" id="privacy"><section class="sec split"><div><h2>プライバシーモード（Privacy Mode）</h2><p class="prose">共有用のレポートでは、一般的なコンピューター名、ユーザー名、ネットワーク識別子が種類別のプレースホルダーに置き換えられます。</p><dl class="claims"><div class="claim"><dt><span class="wtag" data-k="ok">[x]</span> 読み取り専用</dt><dd>Windows の構成を変更せず状態を収集。</dd></div><div class="claim"><dt><span class="wtag" data-k="ok">[x]</span> テレメトリなし</dt><dd>追跡やレポートのリモート収集は行いません。</dd></div><div class="claim"><dt><span class="wtag" data-k="ok">[x]</span> 監査可能</dt><dd>ソース、テスト、セキュリティポリシーを公開。</dd></div></dl></div><div><div class="diff"><div><pre>ComputerName : <span class="was">DESKTOP-4F1QK</span>
+UserName     : <span class="was">user.example</span>
+IPv4Address  : <span class="was">192.0.2.24</span>
+MacAddress   : <span class="was">00-00-5E-00-53-01</span></pre></div><div><pre>ComputerName : <span class="now">&lt;HOST-1&gt;</span>
+UserName     : <span class="now">&lt;USER-1&gt;</span>
+IPv4Address  : <span class="now">&lt;IP-1&gt;</span>
+MacAddress   : <span class="now">&lt;MAC-1&gt;</span></pre></div></div><p class="warning-note"><span class="wtag" data-k="warn">[!]</span> プログラム名、ダンプのファイル名、イベントログのメッセージに機密情報が残ることがあります。共有する前に必ず内容を確認してください。</p></div></section></div>
+  <section class="sec" id="guides"><div class="sec-hd"><h2>ガイド</h2><a href="cases/">10 本のガイドをすべて見る ↗</a></div><p class="note">サポートレポートのガイドは日本語に翻訳されています。その他の技術記事は現在英語で提供しています。</p><div class="guide-grid"><article class="guide-card"><h3>技術サポート向け診断レポート</h3><p>サポート依頼用に一般的な識別子をマスクした TXT と Markdown のレポートを生成します。</p><a href="cases/windows-diagnostic-report-for-tech-support.html">開く ↗</a></article><article class="guide-card"><h3>メモリ使用量が多い</h3><p>空きメモリ、ページファイル、リソースを多く使用するプロセスを比較。</p><a href="../cases/windows-high-memory-usage.html">開く (英語) ↗</a></article><article class="guide-card"><h3>アプリケーションのクラッシュログ</h3><p>繰り返す障害、ハング、BugCheck、ダンプのメタデータを確認。</p><a href="../cases/windows-application-crashes.html">開く (英語) ↗</a></article><article class="guide-card"><h3>変更前後の診断状態を比較</h3><p>2 つの構造化スナップショットを作成してオフラインで比較。</p><a href="../cases/windows-compare-diagnostic-snapshots.html">開く (英語) ↗</a></article><article class="guide-card"><h3>Windows が予期せず再起動した</h3><p>指定時間帯の再起動、クラッシュ、更新の情報を収集。</p><a href="../cases/windows-investigate-unexpected-restart.html">開く (英語) ↗</a></article><article class="guide-card"><h3>予期しないデフォルトルートやプロキシ</h3><p>ルートメトリック、ゲートウェイ、DNS、DHCP、プロキシを比較。</p><a href="../cases/windows-network-routes.html">開く (英語) ↗</a></article></div></section>
+  <div class="band"><section class="sec" id="faq"><h2>よくある質問</h2><div class="faq"><details><summary><span class="q">?</span>管理者権限は必要ですか？</summary><p>標準的な収集では不要です。権限昇格なしでは一部の Windows 情報が制限されます。WDT は取得できないデータを示し、可能な限り処理を継続します。</p></details><details><summary><span class="q">?</span>WDT はシステム構成を変更しますか？</summary><p>いいえ。診断は状態を収集するだけで、サービス、レジストリ、ファイアウォール、ネットワークを変更しません。</p></details><details><summary><span class="q">?</span>レポートはどこに保存されますか？</summary><p>対話型インターフェースの既定は .\WindowsDiagnosticsReports です。コマンドラインモードでは -OutputDirectory を指定しない限り、現在のディレクトリに保存されます。</p></details><details><summary><span class="q">?</span>Privacy Mode は何を削除しますか？</summary><p>一般的なコンピューター、ユーザー、ネットワーク、デバイス識別子を置き換えます。プログラム名、ダンプ名、イベントログ内の任意の機密テキストが残る場合があります。</p></details><details><summary><span class="q">?</span>WARN は収集失敗を意味しますか？</summary><p>いいえ。WARN は確認すべき状態を示します。モジュールの実行失敗は別に表示され、終了コードが非ゼロになることがあります。</p></details></div></section></div>
+  <section class="sec trust-block"><div><h2>公開ソースを確認可能</h2><p>WDT は 0x0bug がメンテナンスしています。管理対象の環境で使用する前に、ソースコード、テスト、セキュリティポリシー、リリース履歴を確認してください。</p></div><nav class="trust-links"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit">ソースコード</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">リリース</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/actions">CI</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/SECURITY.md">セキュリティ</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/issues/new/choose">課題</a></nav></section>
+  <section class="sec"><div class="cta"><h2>診断を実行</h2><div class="row"><a href="#quick-start" class="wbtn wbtn--primary">診断を実行</a><a href="download/" class="wbtn">ダウンロード</a></div></div></section>
+</main>
+<footer class="foot"><div class="foot-in"><span class="name">Windows Diagnostics Toolkit</span><span>MIT ライセンス · Microsoft とは提携していません</span></div></footer>
+</body>
+</html>

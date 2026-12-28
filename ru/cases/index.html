@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Диагностика и устранение неполадок Windows — руководства WDT</title>
+  <meta name="description" content="Практические руководства по диагностике Windows 10 и 11: сбои, память, диски, брандмауэр, обновления, время и сеть.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#05080b">
+  <link rel="canonical" href="https://wdt.digital/ru/cases/">
+  <link rel="alternate" hreflang="en" href="https://wdt.digital/cases/">
+  <link rel="alternate" hreflang="ru" href="https://wdt.digital/ru/cases/">
+  <link rel="alternate" hreflang="de" href="https://wdt.digital/de/cases/">
+  <link rel="alternate" hreflang="es" href="https://wdt.digital/es/cases/">
+  <link rel="alternate" hreflang="fr" href="https://wdt.digital/fr/cases/">
+  <link rel="alternate" hreflang="pt-BR" href="https://wdt.digital/pt-br/cases/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wdt.digital/zh-cn/cases/">
+  <link rel="alternate" hreflang="ja" href="https://wdt.digital/ja/cases/">
+  <link rel="alternate" hreflang="x-default" href="https://wdt.digital/cases/">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="icon" href="../../assets/social-preview.svg" type="image/svg+xml">
+  <script src="../../assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Windows Diagnostics Toolkit">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Диагностика и устранение неполадок Windows — руководства WDT">
+  <meta property="og:description" content="Практические руководства по диагностике Windows 10 и 11: сбои, память, диски, брандмауэр, обновления, время и сеть.">
+  <meta property="og:url" content="https://wdt.digital/ru/cases/">
+  <meta property="og:image" content="https://wdt.digital/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Диагностика и устранение неполадок Windows — руководства WDT">
+  <meta name="twitter:description" content="Практические руководства по диагностике Windows 10 и 11: сбои, память, диски, брандмауэр, обновления, время и сеть.">
+  <meta name="twitter:image" content="https://wdt.digital/assets/social-preview.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Диагностика и устранение неполадок Windows — руководства WDT",
+  "description": "Практические руководства по диагностике Windows 10 и 11: сбои, память, диски, брандмауэр, обновления, время и сеть.",
+  "url": "https://wdt.digital/ru/cases/",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@id": "https://wdt.digital/#website"
+  }
+}
+  </script>
+</head>
+<body class="route-in">
+<a class="skip-link" href="#main-content">К основному содержимому</a>
+<header class="hdr" data-open="0">
+  <nav class="hdr-in" aria-label="Основная навигация">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">WDT</span><span class="brand-name">Windows Diagnostics Toolkit</span></a>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть или закрыть меню">≡</button>
+    <div class="wnav" id="site-nav"><a href="../">Главная</a><a href="./">Руководства</a><a href="../download/">Скачать</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit" class="gh">GitHub ↗</a><a href="../#quick-start" class="wbtn wbtn--primary nav-run">Запустить диагностику</a></div>
+  </nav>
+</header>
+<nav class="locale-switch" aria-label="Язык сайта"><span>Язык сайта:</span> <a href="../../cases/" lang="en" hreflang="en">English</a> <a href="./" lang="ru" hreflang="ru" aria-current="page">Русский</a> <a href="../../de/cases/" lang="de" hreflang="de">Deutsch</a> <a href="../../es/cases/" lang="es" hreflang="es">Español</a> <a href="../../fr/cases/" lang="fr" hreflang="fr">Français</a> <a href="../../pt-br/cases/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="../../zh-cn/cases/" lang="zh-CN" hreflang="zh-CN">简体中文</a> <a href="../../ja/cases/" lang="ja" hreflang="ja">日本語</a></nav>
+<main id="main-content">
+<section class="sec route-in"><h1 class="h-display library-title">Диагностика и устранение неполадок Windows — руководства WDT</h1>
+<p class="lede">Выберите симптом, чтобы найти команды PowerShell и понять, какие сведения следует проверить.</p><p class="note">Руководство по созданию отчёта переведено. Остальные технические статьи пока доступны на английском.</p><div class="guide-grid"><article class="guide-card"><h3>Диагностический отчёт для техподдержки</h3><p>Создайте обезличенный отчёт TXT и Markdown для обращения в поддержку.</p><a href="windows-diagnostic-report-for-tech-support.html">Открыть ↗</a></article><article class="guide-card"><h3>Журналы сбоев приложений</h3><p>Проверьте повторные ошибки, зависания, BugCheck и метаданные дампов.</p><a href="../../cases/windows-application-crashes.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Высокое потребление памяти</h3><p>Сравните свободную память, использование файла подкачки и наиболее ресурсоёмкие процессы.</p><a href="../../cases/windows-high-memory-usage.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Обновление требует перезагрузки</h3><p>Проверьте установленные обновления, признаки перезагрузки и службы обновления.</p><a href="../../cases/windows-update-pending-reboot.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Мало места на диске</h3><p>Проверьте состояние физических дисков, свободное место и порог предупреждения.</p><a href="../../cases/windows-disk-health-low-space.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Отключены профили брандмауэра</h3><p>Проверьте состояние профилей Domain, Private и Public вместе с Defender и Secure Boot.</p><a href="../../cases/windows-firewall-disabled.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Остановлена служба времени Windows</h3><p>Проверьте W32Time, тип запуска, часы и источник времени.</p><a href="../../cases/windows-time-service-stopped.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Неожиданный маршрут или прокси</h3><p>Сравните метрики маршрутов, шлюзы, DNS, DHCP и прокси.</p><a href="../../cases/windows-network-routes.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Сравнение до и после изменений</h3><p>Создайте два структурированных снимка и сравните их офлайн.</p><a href="../../cases/windows-compare-diagnostic-snapshots.html">Открыть (англ.) ↗</a></article><article class="guide-card"><h3>Неожиданная перезагрузка Windows</h3><p>Соберите события перезагрузки, сбоев и обновлений за нужный период.</p><a href="../../cases/windows-investigate-unexpected-restart.html">Открыть (англ.) ↗</a></article></div><p class="note"><span class="wtag" data-k="warn">[!]</span> Названия программ, имена дампов и сообщения журнала событий могут содержать чувствительные сведения. Проверяйте каждый отчёт перед передачей.</p></section>
+</main>
+<footer class="foot"><div class="foot-in"><span class="name">Windows Diagnostics Toolkit</span><span>Лицензия MIT · проект не связан с Microsoft</span></div></footer>
+</body>
+</html>

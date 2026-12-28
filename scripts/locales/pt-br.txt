@@ -1,0 +1,99 @@
+language	Português (Brasil)
+switch	Idioma do site
+home	Início
+guides	Guias
+download	Download
+skip	Ir para o conteúdo principal
+nav	Navegação principal
+toggle	Abrir ou fechar a navegação
+title_home	Windows Diagnostics Toolkit: diagnóstico com PowerShell
+desc_home	Diagnóstico gratuito e de código aberto para Windows 10 e 11. Relatórios locais do sistema, falhas, rede e segurança sem alterar configurações.
+title_download	Baixar Windows Diagnostics Toolkit (WDT) para Windows
+desc_download	Execute o WDT com um comando do PowerShell ou baixe o ZIP da versão beta, verifique o hash SHA-256 e execute a ferramenta manualmente.
+title_guides	Guias de diagnóstico e solução de problemas do Windows | WDT
+desc_guides	Guias práticos para Windows 10 e 11: falhas, memória, discos, firewall, atualizações, hora e rede com PowerShell.
+title_support	Relatório de diagnóstico do Windows para suporte técnico | WDT
+desc_support	Crie um relatório local do Windows com PowerShell, revise os resultados e remova dados sensíveis antes de enviá-lo ao suporte.
+hero_a	Diagnóstico do Windows
+hero_b	com PowerShell.
+hero_lead	Ferramenta gratuita e de código aberto para Windows 10 e 11. Coleta o estado do sistema, configurações de rede e falhas recentes em um relatório local de suporte sem modificar configurações. Não precisa de instalação nem de runtime adicional.
+run	Executar diagnóstico
+sample	Exemplo de relatório (inglês)
+local	Relatórios armazenados localmente
+release	Notas de versão (inglês)
+beta	Versão preliminar
+quick	Início rápido
+runps	Executar no PowerShell
+fast	Um comando
+warn	Este comando baixa e executa run.ps1 de wdt.digital. Execute apenas se confiar na fonte; em sistemas gerenciados ou sensíveis, revise o código primeiro.
+verified	Verificação manual
+manual	Confira o hash SHA-256 do arquivo ZIP, extraia o conteúdo e execute Invoke-WindowsDiagnostics.ps1.
+zip	Baixar ZIP
+checksum	Arquivo SHA-256
+more	Baixar, verificar e executar o WDT manualmente
+inspect	Código-fonte do script de inicialização
+release_integrity	Integridade da versão
+integrity	A correspondência do hash SHA-256 confirma que os bytes correspondem ao valor publicado, não a identidade do autor. O hash do ZIP não autentica o script de inicialização antes da execução com iex.
+copy	Copiar
+copied	Copiado
+copy_ok	Comando do PowerShell copiado para a área de transferência.
+copy_fail	Não foi possível acessar a área de transferência. O comando foi selecionado para copiar manualmente.
+copy_empty	Nenhum comando disponível para copiar.
+demo	Visão geral da interface
+demo_text	O WDT tem interface e relatórios em inglês, que podem conter mensagens localizadas do Windows. A demonstração interativa no navegador permite selecionar módulos e simular a coleta; nenhum diagnóstico real é executado.
+demo_link	Abrir demonstração interativa (inglês)
+automation	Linha de comando e automação
+automation_intro	Selecione módulos, salve snapshots e grave relatórios em um diretório definido pelo PowerShell.
+usage	Comandos e parâmetros (inglês)
+compare	Comparar snapshots JSON (inglês)
+incident	Investigar incidentes por data e hora (inglês)
+checks	O que o WDT verifica
+modules	Sistema~Versão e build do Windows, hardware, tempo de atividade e contexto do sistema.||Desempenho~CPU, memória, arquivo de paginação, pressão de recursos e principais processos.||Rede~Adaptadores, IP, DNS, DHCP, rotas, gateways, proxy e conectividade.||Segurança~Defender, firewall, Secure Boot, TPM e BitLocker.||Armazenamento~Discos físicos, volumes, espaço livre e limites de alerta.||Falhas~Falhas de aplicativos, travamentos, BugChecks, eventos e metadados de dumps.||Serviços e inicialização~Serviços, entradas de inicialização e tarefas agendadas.||Atualizações e hora~Atualizações, indicadores de reinicialização pendente e estado do serviço de horário do Windows.
+summary	Como os resultados são classificados
+summary_text	Cada relatório começa com um resumo. A gravidade segue regras documentadas, não apenas o nível do evento do Windows.
+summary_items	Um evento Critical ou Error isolado não gera por si só um resultado relevante.||ERROR identifica resultados graves, como memória criticamente baixa ou BugChecks recentes e repetidos; falhas de execução são relatadas separadamente.||Auto + Stopped isoladamente é indeterminado: serviços iniciados por gatilhos podem ficar inativos normalmente.||Eventos repetidos são agrupados com contagem e primeiro e último horário.
+classification	Regras de classificação (inglês)
+privacy	Modo de privacidade (Privacy Mode)
+privacy_intro	Prepare relatórios para compartilhamento. Identificadores comuns do computador, usuário e rede são substituídos por marcadores tipados.
+privacy_warning	Nomes de programas e dumps e mensagens do log de eventos ainda podem conter dados sensíveis. Revise todos os relatórios antes de compartilhá-los.
+claims	Somente leitura~Coleta o estado sem alterar a configuração do Windows.||Sem telemetria~Sem rastreamento nem envio remoto dos relatórios.||Auditável~Código-fonte, testes e política de segurança são públicos.
+faq	Perguntas frequentes
+questions	Preciso de privilégios de administrador?~Não para a coleta padrão. Algumas fontes do Windows fornecem menos detalhes sem elevação; o WDT informa dados indisponíveis e continua quando possível.||O WDT altera a configuração do sistema?~Não. A coleta não modifica serviços, registro, firewall nem rede.||Onde os relatórios são salvos?~A interface interativa grava, por padrão, em .\WindowsDiagnosticsReports. A linha de comando grava no diretório atual, salvo se -OutputDirectory for informado.||O que Privacy Mode remove?~Identificadores comuns de computador, usuário, rede e dispositivos são substituídos. Nomes de programas e dumps e textos sensíveis dos logs podem permanecer.||WARN significa que a coleta falhou?~Não. WARN aponta um resultado que merece atenção. Falhas de execução dos módulos são relatadas separadamente e podem gerar código de saída diferente de zero.
+trust	Código aberto e verificável
+trust_text	O WDT é mantido por 0x0bug. Antes de usá-lo em um ambiente gerenciado, revise o código, os testes, a política de segurança e o histórico de versões.
+trust_links	Código-fonte||Versões||CI||Segurança||Issues
+footer	Licença MIT · sem vínculo com a Microsoft
+guide_intro	Escolha um sintoma para encontrar o comando do PowerShell e os dados que devem ser revisados.
+guide_notice	O guia do relatório de suporte está traduzido. Os demais artigos técnicos estão disponíveis em inglês por enquanto.
+english	inglês
+open	Abrir
+all_guides	Ver os 10 guias
+guide_cards	Relatório de diagnóstico para o suporte~Gere um relatório TXT e Markdown com identificadores protegidos para uma solicitação de suporte.||Logs de falhas de aplicativos~Verifique falhas repetidas, travamentos, BugChecks e metadados de dumps.||Uso elevado de memória~Compare memória livre, arquivo de paginação e os processos mais pesados.||Windows Update pode exigir reinicialização~Verifique atualizações instaladas, indicadores de reinicialização e serviços.||Pouco espaço ou estado de disco incerto~Verifique discos físicos, espaço livre e limite de alerta.||Perfis do firewall desativados~Confira Domain, Private e Public com o contexto do Defender e Secure Boot.||Serviço de horário do Windows parado~Verifique W32Time, modo de início, relógio e fonte de horário.||Rota padrão ou proxy inesperados~Compare métricas de rota, gateways, DNS, DHCP e proxy.||Diagnóstico antes e depois de uma alteração~Crie dois snapshots estruturados e compare-os offline.||Windows reiniciou inesperadamente~Colete eventos de reinicialização, falhas e atualizações em um intervalo.
+download_lead	O WDT funciona no Windows 10 e 11 com Windows PowerShell 5.1 ou PowerShell 7. Não precisa de instalador, gerenciador de pacotes nem agente.
+download_fast	Abra o PowerShell e execute o script oficial de inicialização. Use apenas se confiar na fonte.
+download_warn	O comando baixa e executa o script atual de inicialização de wdt.digital. O hash do arquivo ZIP não autentica o script antes da execução. Em computadores gerenciados ou sensíveis, revise o código ou use a opção manual abaixo.
+download_verify	Baixe ambos os arquivos da mesma versão marcada no GitHub. Compare o hash do ZIP com o valor publicado. Caso sejam diferentes, não extraia nem execute o arquivo.
+download_local	Criar um relatório local
+download_extract	Extraia o ZIP verificado, abra o PowerShell no diretório extraído e inicie a interface interativa:
+download_cli	Para um relatório de suporte por linha de comando sem testes externos de rede:
+download_policy	Se a execução estiver restrita em um PC gerenciado, siga a política aprovada em vez de alterar configurações globais. A coleta funciona com usuário comum, mas certas fontes fornecem menos dados. Os relatórios são locais; revise-os antes de enviá-los.
+download_next	Próximos passos
+support_intro	Gere um relatório local TXT e Markdown do Windows 10 ou 11, confira o resumo dos resultados e compartilhe apenas dados relevantes com informações sensíveis removidas.
+support_run	Obter o WDT e criar o relatório
+support_run_text	Baixe e extraia o ZIP verificado, abra o PowerShell no diretório extraído e execute:
+support_bypass	O parâmetro ExecutionPolicy Bypass vale somente para esse processo do PowerShell. Não modifica a política de execução de todo o computador.
+support_contents	O que o relatório contém
+support_read	Como ler o relatório
+support_read_items	Comece pelo status geral e resumo dos resultados.||Relacione alertas e erros ao sintoma e ao horário do problema.||Abra apenas detalhes dos módulos relevantes.||Nem todo WARN exige correção; alguns estados são esperados.
+support_privacy	Revisar a privacidade antes de compartilhar
+support_privacy_text	Privacy Mode substitui nomes comuns de computador e usuário, caminhos de perfil, endereços IP e MAC, SID, GUID e identificadores de dispositivos por marcadores estáveis dentro do relatório. Não garante anonimato completo.
+support_privacy_items	Procure pelo nome de usuário e computador reais.||Revise nomes de aplicativos e dumps, mensagens de eventos, sufixos DNS e hosts proxy.||Remova credenciais, tokens de acesso, nomes de servidores privados e dados internos da organização.||Compartilhe apenas o trecho relevante se o relatório completo não for necessário.
+support_raw	Nunca publique um relatório sem revisar. A saída de módulos avulsos é bruta; Privacy Mode vale para relatórios combinados de Invoke-WindowsDiagnostics.ps1.
+support_attach	O que anexar à solicitação de suporte
+support_attach_items	Versão e build do Windows.||Comando exato utilizado.||Horário em que ocorreu o problema.||Passos para reprodução.||Resultados relevantes e detalhes com informações sensíveis removidas.||Versão WDT, release ou SHA do commit.
+support_limits	Limites do WDT
+support_limits_text	O WDT não envia relatórios ao suporte, não repara o Windows automaticamente e não substitui depuradores, detectores de malware nem ferramentas de diagnóstico do fabricante. Não garante que todas as falhas de aplicativos ou hardware apareçam no relatório.
+support_native	Verificar os mesmos dados sem WDT
+support_native_text	Estes comandos integrados do PowerShell leem o estado do computador sem o WDT.
+support_native_interpret	A build e a hora do último boot ajudam a distinguir uma questão sobre a versão do sistema de um incidente após a reinicialização. Esses comandos não criam um relatório combinado com dados sensíveis mascarados. Se falharem ou retornarem dados incompletos, anote a limitação em vez de considerar o sistema saudável.
+support_ms	Documentação da Microsoft sobre coleta de informações do computador

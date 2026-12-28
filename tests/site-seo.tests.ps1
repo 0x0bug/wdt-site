@@ -120,15 +120,30 @@ $descriptionOwners = @{}
 $indexableCanonicals = New-Object System.Collections.Generic.List[string]
 $indexableRelativePaths = New-Object System.Collections.Generic.List[string]
 $linkedHtmlTargets = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+$localePrefixes = [ordered]@{ 'en'=''; 'ru'='ru/'; 'de'='de/'; 'es'='es/'; 'fr'='fr/'; 'pt-BR'='pt-br/'; 'zh-CN'='zh-cn/'; 'ja'='ja/' }
+$localizedRoutes = @('index.html', 'download/index.html', 'cases/index.html', 'cases/windows-diagnostic-report-for-tech-support.html')
+
 
 foreach ($file in $htmlFiles) {
     $relativePath = Get-RelativeSitePath -FullPath $file.FullName
     $html = Get-Content -LiteralPath $file.FullName -Raw
     $isNotFoundPage = $relativePath -eq '404.html'
 
-    if ($html -notmatch '(?i)<html\s+[^>]*lang=["'']en["'']') {
-        Add-TestIssue "$relativePath is missing html lang=en."
+    $expectedLanguage = 'en'
+    foreach ($language in $localePrefixes.Keys) {
+        $prefix = $localePrefixes[$language]
+        if ($prefix -and $relativePath.StartsWith($prefix, [System.StringComparison]::Ordinal)) {
+            $expectedLanguage = $language
+            break
+        }
     }
+    $actualLanguage = Get-FirstMatchValue -Text $html -Pattern '<html\s+[^>]*lang=["'']([^"'']+)["'']'
+    if ($actualLanguage -cne $expectedLanguage) {
+        Add-TestIssue "$relativePath HTML language is $actualLanguage; expected $expectedLanguage."
+    }
+    # Keep English limits; Chinese/Japanese use more compact text.
+    $minimumDescriptionLength = if ($expectedLanguage -in @('zh-CN','ja')) { 35 } else { 70 }
+
 
     $title = Get-FirstMatchValue -Text $html -Pattern '<title>\s*(.*?)\s*</title>'
     if ([string]::IsNullOrWhiteSpace($title)) {
@@ -151,8 +166,8 @@ foreach ($file in $htmlFiles) {
         Add-TestIssue "$relativePath is missing a meta description."
     }
     else {
-        if ($description.Length -lt 70 -or $description.Length -gt 180) {
-            Add-TestIssue "$relativePath description length is $($description.Length); expected 70-180 characters."
+        if ($description.Length -lt $minimumDescriptionLength -or $description.Length -gt 180) {
+            Add-TestIssue "$relativePath description length is $($description.Length); expected $minimumDescriptionLength-180 characters."
         }
         if (-not $isNotFoundPage) {
             if ($descriptionOwners.ContainsKey($description)) {
@@ -316,6 +331,61 @@ foreach ($file in $htmlFiles) {
         }
         elseif ($referenceMatch.Groups['attribute'].Value -ieq 'href' -and [System.IO.Path]::GetExtension($target) -ieq '.html') {
             $null = $linkedHtmlTargets.Add((Get-RelativeSitePath -FullPath $target))
+        }
+    }
+}
+
+# All language alternates must represent real, canonical translations and
+# appear reciprocally on each version, including English and x-default.
+$translatedPaths = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+$homeSource = Get-Content -LiteralPath (Join-Path $siteRoot 'index.html') -Raw
+$releaseZip = [regex]::Match($homeSource, 'https://github\.com/0x0bug/windows-diagnostics-toolkit/releases/download/[^"\s]+\.zip').Value
+$releaseHash = [regex]::Match($homeSource, '\b[a-f0-9]{64}\b').Value
+foreach ($route in $localizedRoutes) {
+    $expectedAlternates = @{}
+    foreach ($language in $localePrefixes.Keys) {
+        $path = $localePrefixes[$language] + $route
+        $expectedAlternates[$language] = Get-ExpectedCanonicalUrl -RelativePath $path
+        $null = $translatedPaths.Add($path)
+    }
+    $expectedAlternates['x-default'] = $expectedAlternates['en']
+    foreach ($language in $localePrefixes.Keys) {
+        $path = $localePrefixes[$language] + $route
+        if ($path -cnotin $indexableRelativePaths) {
+            Add-TestIssue "Missing indexable translated page: $path"
+            continue
+        }
+        $html = Get-Content -LiteralPath (Join-Path $siteRoot $path) -Raw
+        $links = @([regex]::Matches($html, '(?is)<link\b[^>]*>') | Where-Object { (Get-HtmlTagAttribute -Tag $_.Value -Name 'rel') -ieq 'alternate' })
+        if ($links.Count -ne $expectedAlternates.Count) {
+            Add-TestIssue "$path has $($links.Count) alternate links; expected $($expectedAlternates.Count)."
+        }
+        foreach ($targetLanguage in $expectedAlternates.Keys) {
+            $matching = @($links | Where-Object { (Get-HtmlTagAttribute -Tag $_.Value -Name 'hreflang') -ceq $targetLanguage })
+            if ($matching.Count -ne 1 -or (Get-HtmlTagAttribute -Tag $matching[0].Value -Name 'href') -cne $expectedAlternates[$targetLanguage]) {
+                Add-TestIssue "$path has an invalid or non-reciprocal alternate for $targetLanguage."
+            }
+        }
+        $selector = [regex]::Match($html, '(?is)<nav\b[^>]*class="locale-switch"[^>]*>.*?</nav>')
+        if (-not $selector.Success -or @([regex]::Matches($selector.Value, '<a\b')).Count -ne $localePrefixes.Count) {
+            Add-TestIssue "$path is missing the accessible language selector."
+        }
+        if ($language -ne 'en' -and $route -in @('index.html','download/index.html')) {
+            if ($html -notmatch [regex]::Escape('irm https://wdt.digital/run.ps1 | iex') -or -not $html.Contains($releaseZip) -or -not $html.Contains($releaseZip+'.sha256') -or -not $html.Contains($releaseHash)) {
+                Add-TestIssue "$path does not preserve the published bootstrap or release asset/checksum."
+            }
+            if ($html -notmatch 'data-copy-target="(?:quick-command|article-command)"' -or $html -notmatch 'data-copy-success=' -or $html -notmatch 'data-copy-failure=') {
+                Add-TestIssue "$path is missing localized copy controls."
+            }
+        }
+    }
+}
+foreach ($file in $htmlFiles) {
+    $path = Get-RelativeSitePath -FullPath $file.FullName
+    if (-not $translatedPaths.Contains($path)) {
+        $html = Get-Content -LiteralPath $file.FullName -Raw
+        if ($html -match '(?i)hreflang=["'']') {
+            Add-TestIssue "$path has hreflang but has no verified translation group."
         }
     }
 }

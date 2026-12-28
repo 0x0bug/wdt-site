@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baixar Windows Diagnostics Toolkit (WDT) para Windows</title>
+  <meta name="description" content="Execute o WDT com um comando do PowerShell ou baixe o ZIP da versão beta, verifique o hash SHA-256 e execute a ferramenta manualmente.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#05080b">
+  <link rel="canonical" href="https://wdt.digital/pt-br/download/">
+  <link rel="alternate" hreflang="en" href="https://wdt.digital/download/">
+  <link rel="alternate" hreflang="ru" href="https://wdt.digital/ru/download/">
+  <link rel="alternate" hreflang="de" href="https://wdt.digital/de/download/">
+  <link rel="alternate" hreflang="es" href="https://wdt.digital/es/download/">
+  <link rel="alternate" hreflang="fr" href="https://wdt.digital/fr/download/">
+  <link rel="alternate" hreflang="pt-BR" href="https://wdt.digital/pt-br/download/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wdt.digital/zh-cn/download/">
+  <link rel="alternate" hreflang="ja" href="https://wdt.digital/ja/download/">
+  <link rel="alternate" hreflang="x-default" href="https://wdt.digital/download/">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="icon" href="../../assets/social-preview.svg" type="image/svg+xml">
+  <script src="../../assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Windows Diagnostics Toolkit">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Baixar Windows Diagnostics Toolkit (WDT) para Windows">
+  <meta property="og:description" content="Execute o WDT com um comando do PowerShell ou baixe o ZIP da versão beta, verifique o hash SHA-256 e execute a ferramenta manualmente.">
+  <meta property="og:url" content="https://wdt.digital/pt-br/download/">
+  <meta property="og:image" content="https://wdt.digital/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Baixar Windows Diagnostics Toolkit (WDT) para Windows">
+  <meta name="twitter:description" content="Execute o WDT com um comando do PowerShell ou baixe o ZIP da versão beta, verifique o hash SHA-256 e execute a ferramenta manualmente.">
+  <meta name="twitter:image" content="https://wdt.digital/assets/social-preview.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Baixar Windows Diagnostics Toolkit (WDT) para Windows",
+  "description": "Execute o WDT com um comando do PowerShell ou baixe o ZIP da versão beta, verifique o hash SHA-256 e execute a ferramenta manualmente.",
+  "url": "https://wdt.digital/pt-br/download/",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@id": "https://wdt.digital/#website"
+  }
+}
+  </script>
+</head>
+<body class="route-in">
+<a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+<header class="hdr" data-open="0">
+  <nav class="hdr-in" aria-label="Navegação principal">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">WDT</span><span class="brand-name">Windows Diagnostics Toolkit</span></a>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir ou fechar a navegação">≡</button>
+    <div class="wnav" id="site-nav"><a href="../">Início</a><a href="../cases/">Guias</a><a href="./">Download</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit" class="gh">GitHub ↗</a><a href="../#quick-start" class="wbtn wbtn--primary nav-run">Executar diagnóstico</a></div>
+  </nav>
+</header>
+<nav class="locale-switch" aria-label="Idioma do site"><span>Idioma do site:</span> <a href="../../download/" lang="en" hreflang="en">English</a> <a href="../../ru/download/" lang="ru" hreflang="ru">Русский</a> <a href="../../de/download/" lang="de" hreflang="de">Deutsch</a> <a href="../../es/download/" lang="es" hreflang="es">Español</a> <a href="../../fr/download/" lang="fr" hreflang="fr">Français</a> <a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português (Brasil)</a> <a href="../../zh-cn/download/" lang="zh-CN" hreflang="zh-CN">简体中文</a> <a href="../../ja/download/" lang="ja" hreflang="ja">日本語</a></nav>
+<main id="main-content">
+<article class="article">
+  <h1>Baixar Windows Diagnostics Toolkit (WDT) para Windows</h1><p class="lead">O WDT funciona no Windows 10 e 11 com Windows PowerShell 5.1 ou PowerShell 7. Não precisa de instalador, gerenciador de pacotes nem agente.</p>
+  <p class="article-meta"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3 (Versão preliminar)</a> · MIT</p>
+  <h2 id="quick-start">Executar no PowerShell</h2><p>Abra o PowerShell e execute o script oficial de inicialização. Use apenas se confiar na fonte.</p><div class="panel article-command"><div class="panel-hd"><span class="ttl">PowerShell</span><span class="end"><button type="button" class="wbtn wbtn--mini" data-copy-target="article-command" data-copy-status="article-command-status" data-copy-copied="Copiado" data-copy-success="Comando do PowerShell copiado para a área de transferência." data-copy-failure="Não foi possível acessar a área de transferência. O comando foi selecionado para copiar manualmente." data-copy-empty="Nenhum comando disponível para copiar.">Copiar</button></span></div><pre class="mono-block" id="article-command"><code>irm https://wdt.digital/run.ps1 | iex</code></pre></div><span id="article-command-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+  <div class="callout">O comando baixa e executa o script atual de inicialização de wdt.digital. O hash do arquivo ZIP não autentica o script antes da execução. Em computadores gerenciados ou sensíveis, revise o código ou use a opção manual abaixo.</div>
+  <p><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/scripts/bootstrap/run.ps1">Código-fonte do script de inicialização</a> · <a href="../#quick-start">Início rápido</a></p>
+  <h2>Verificação manual</h2><div class="actions"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip" class="wbtn">Baixar ZIP</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip.sha256">Arquivo SHA-256</a></div><p>Baixe ambos os arquivos da mesma versão marcada no GitHub. Compare o hash do ZIP com o valor publicado. Caso sejam diferentes, não extraia nem execute o arquivo.</p><pre><code>$expected = &#x27;3d8072b9d855699790e11239806be7fe4c1da21fd0ef9e907b4558802c339f16&#x27;
+(Get-FileHash .\windows-diagnostics-toolkit-v0.2.0-beta.3.zip -Algorithm SHA256).Hash.ToLowerInvariant() -eq $expected</code></pre><p>A correspondência do hash SHA-256 confirma que os bytes correspondem ao valor publicado, não a identidade do autor. O hash do ZIP não autentica o script de inicialização antes da execução com iex.</p>
+  <h2>Criar um relatório local</h2><p>Extraia o ZIP verificado, abra o PowerShell no diretório extraído e inicie a interface interativa:</p><pre><code>.\Invoke-WindowsDiagnostics.ps1</code></pre>
+  <p>Para um relatório de suporte por linha de comando sem testes externos de rede:</p><pre><code>.\Invoke-WindowsDiagnostics.ps1 -All -PrivacyMode -NoExternalNetworkTests -ExportMarkdown</code></pre>
+  <p>Se a execução estiver restrita em um PC gerenciado, siga a política aprovada em vez de alterar configurações globais. A coleta funciona com usuário comum, mas certas fontes fornecem menos dados. Os relatórios são locais; revise-os antes de enviá-los.</p><h2>Próximos passos</h2><div class="related-links"><a href="../../sample-report/">Exemplo de relatório (inglês)</a><a href="../cases/windows-diagnostic-report-for-tech-support.html">Relatório de diagnóstico do Windows para suporte técnico | WDT</a><a href="../cases/">Guias</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">Notas de versão (inglês)</a></div>
+</article>
+</main>
+<footer class="foot"><div class="foot-in"><span class="name">Windows Diagnostics Toolkit</span><span>Licença MIT · sem vínculo com a Microsoft</span></div></footer>
+</body>
+</html>
