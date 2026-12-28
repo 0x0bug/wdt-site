@@ -41,7 +41,8 @@
         "publisher": {"@type": "Person", "name": "0x0bug", "url": "https://github.com/0x0bug"},
         "isPartOf": {"@id": "https://wdt.digital/#website"},
         "about": ["Windows Time service", "W32Time", "time synchronization", "PowerShell diagnostics"],
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "dateModified": "2026-12-28"
       },
       {
         "@type": "BreadcrumbList",
@@ -70,7 +71,7 @@
     <div class="eyebrow">Windows time synchronization</div>
     <h1>Diagnose a stopped Windows Time service with PowerShell</h1>
     <p class="lead">Inspect W32Time state, start mode, timezone, local and UTC clock values, configured source, verbose status and optional events without starting the service or changing its configuration.</p>
-    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · Read-only</p>
+    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · Read-only · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
 
     <div class="toc"><strong>On this page</strong><ul><li><a href="#command">Command to run</a></li><li><a href="#checks">What the report checks</a></li><li><a href="#interpretation">How to interpret a stopped service</a></li><li><a href="#limits">Limits and next steps</a></li></ul></div>
 
@@ -125,6 +126,15 @@
       <li>Review recent Time-Service events if the source is unavailable or the clock repeatedly drifts.</li>
       <li>Apply any configuration change only through documented Windows or organization procedures.</li>
     </ol>
+
+    <h2>Check the same evidence without WDT</h2>
+    <p>These built-in Windows PowerShell checks are read-only and can be run without WDT.</p>
+    <pre><code>Get-Service -Name W32Time
+w32tm /query /source
+w32tm /query /status</code></pre>
+    <p><strong>Illustrative interpretation:</strong> A stopped service or local clock source can be consistent with some configurations. On a domain-joined machine with authentication failures, compare the expected time hierarchy and last synchronization evidence. If the query reports that the service is not running, it has not confirmed the time source.</p>
+    <p>See <a href="https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings">Microsoft: Windows Time service tools</a> for command behavior. If a command fails or returns incomplete data, record that limitation rather than assuming the system is healthy.</p>
+
 
     <h2>Related Windows troubleshooting guides</h2>
     <div class="related-links">

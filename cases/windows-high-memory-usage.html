@@ -41,7 +41,8 @@
         "publisher": {"@type": "Person", "name": "0x0bug", "url": "https://github.com/0x0bug"},
         "isPartOf": {"@id": "https://wdt.digital/#website"},
         "about": ["Windows high memory usage", "RAM usage", "pagefile usage", "PowerShell performance diagnostics"],
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "dateModified": "2026-12-28"
       },
       {
         "@type": "BreadcrumbList",
@@ -70,7 +71,7 @@
     <div class="eyebrow">Windows performance troubleshooting</div>
     <h1>Diagnose high memory usage on Windows with PowerShell</h1>
     <p class="lead">Take a one-time read-only snapshot of available physical memory, pagefile usage, CPU load and the processes using the most working-set memory.</p>
-    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · No continuous monitoring</p>
+    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · No continuous monitoring · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
 
     <div class="toc"><strong>On this page</strong><ul><li><a href="#command">Command to run</a></li><li><a href="#checks">Performance values collected</a></li><li><a href="#interpretation">How to interpret memory usage</a></li><li><a href="#limits">Snapshot limitations</a></li></ul></div>
 
@@ -125,6 +126,17 @@
       <li>Repeat the snapshot under the same workload if growth over time is suspected.</li>
       <li>Use application-specific diagnostics when one process consistently dominates memory use.</li>
     </ol>
+
+    <h2>Check the same evidence without WDT</h2>
+    <p>These built-in Windows PowerShell checks are read-only and can be run without WDT.</p>
+    <pre><code>Get-CimInstance Win32_OperatingSystem |
+  Select-Object TotalVisibleMemorySize,FreePhysicalMemory
+Get-Process | Sort-Object WorkingSet64 -Descending |
+  Select-Object -First 10 ProcessName,Id,WorkingSet64</code></pre>
+    <p><strong>Illustrative interpretation:</strong> On a system with 16 GB of visible RAM and 1 GB free, roughly 6% remains free. Working set is current resident memory, not proof of a leak; repeat measurements during the symptom. The process CPU property is cumulative CPU time, not instantaneous utilization.</p>
+    <p>See <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process">Microsoft: Get-Process</a> for command behavior. If a command fails or returns incomplete data, record that limitation rather than assuming the system is healthy.</p>
+    <p>The OS memory properties are reported in kilobytes. See <a href="https://learn.microsoft.com/en-us/powershell/scripting/samples/getting-wmi-objects--get-ciminstance-?view=powershell-5.1">Microsoft CIM examples</a>.</p>
+
 
     <h2>Related Windows troubleshooting guides</h2>
     <div class="related-links">

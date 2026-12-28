@@ -41,7 +41,8 @@
         "publisher": {"@type": "Person", "name": "0x0bug", "url": "https://github.com/0x0bug"},
         "isPartOf": {"@id": "https://wdt.digital/#website"},
         "about": ["Windows routing table", "Windows proxy settings", "DNS", "PowerShell network diagnostics"],
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "dateModified": "2026-12-28"
       },
       {
         "@type": "BreadcrumbList",
@@ -70,7 +71,7 @@
     <div class="eyebrow">Windows network troubleshooting</div>
     <h1>Inspect Windows default routes and proxy settings</h1>
     <p class="lead">Compare active adapters, gateways, route metrics, DNS, DHCP and WinINET or WinHTTP proxy state without changing the Windows network stack.</p>
-    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · Read-only</p>
+    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · Read-only · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
 
     <div class="toc"><strong>On this page</strong><ul><li><a href="#command">Command to run</a></li><li><a href="#checks">Network context collected</a></li><li><a href="#interpretation">How to interpret routes and proxy state</a></li><li><a href="#privacy">Privacy and limitations</a></li></ul></div>
 
@@ -123,6 +124,17 @@
       <li>Check whether unexpected routes belong to known VPN, hypervisor or security software.</li>
       <li>Preserve the redacted report before changing network configuration so the original state is not lost.</li>
     </ol>
+
+    <h2>Check the same evidence without WDT</h2>
+    <p>These built-in Windows PowerShell checks are read-only and can be run without WDT.</p>
+    <pre><code>Get-NetRoute -DestinationPrefix &#x27;0.0.0.0/0&#x27;,&#x27;::/0&#x27; |
+  Select-Object InterfaceAlias,DestinationPrefix,NextHop,RouteMetric
+Get-NetIPInterface |
+  Select-Object InterfaceAlias,AddressFamily,InterfaceMetric
+netsh winhttp show proxy</code></pre>
+    <p><strong>Illustrative interpretation:</strong> Two default routes may be legitimate when a VPN is connected. Windows route selection considers prefix and metrics, including interface metric; do not assume the first listed route is used or that WinHTTP proxy settings apply to every application.</p>
+    <p>See <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netroute">Microsoft: Get-NetRoute</a> for command behavior. If a command fails or returns incomplete data, record that limitation rather than assuming the system is healthy.</p>
+
 
     <h2>Related Windows troubleshooting guides</h2>
     <div class="related-links">

@@ -41,7 +41,8 @@
         "publisher": {"@type": "Person", "name": "0x0bug", "url": "https://github.com/0x0bug"},
         "isPartOf": {"@id": "https://wdt.digital/#website"},
         "about": ["Windows application crashes", "Windows Event Log", "PowerShell diagnostics"],
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "dateModified": "2026-12-28"
       },
       {
         "@type": "BreadcrumbList",
@@ -70,7 +71,7 @@
     <div class="eyebrow">Windows crash troubleshooting</div>
     <h1>Find Windows application crash logs with PowerShell</h1>
     <p class="lead">Create a local report of recent application crashes, hangs, system BugCheck events and dump-file metadata without opening dump contents or changing Windows Error Reporting.</p>
-    <p class="article-meta">Works with Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · Read-only</p>
+    <p class="article-meta">Works with Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · Read-only · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
 
     <div class="toc"><strong>On this page</strong><ul><li><a href="#command">Command to run</a></li><li><a href="#evidence">Evidence collected</a></li><li><a href="#interpretation">How to interpret the report</a></li><li><a href="#limitations">Limits and next steps</a></li></ul></div>
 
@@ -123,6 +124,18 @@
       <li>Attach only the relevant report excerpt to a vendor or project issue.</li>
       <li>For a BugCheck, preserve the dump and investigate it with an appropriate debugger or qualified support channel.</li>
     </ol>
+
+    <h2>Check the same evidence without WDT</h2>
+    <p>These built-in Windows PowerShell checks are read-only and can be run without WDT.</p>
+    <pre><code>Get-WinEvent -FilterHashtable @{
+  LogName=&#x27;Application&#x27;; ID=1000,1001,1002
+  StartTime=(Get-Date).AddDays(-7)
+} -MaxEvents 40 |
+  Select-Object TimeCreated,ProviderName,Id,LevelDisplayName</code></pre>
+    <p><strong>Illustrative interpretation:</strong> Several Application Error events at the time the same program closed are evidence worth correlating. Event IDs alone are not unique across providers; review the associated event details locally. A capped result is not a complete history.</p>
+    <p>See <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent">Microsoft: Get-WinEvent</a> for command behavior. If a command fails or returns incomplete data, record that limitation rather than assuming the system is healthy.</p>
+    <p>For a system-level reboot instead of an application crash, use the <a href="windows-investigate-unexpected-restart.html">unexpected restart guide</a>.</p>
+
 
     <h2>Related Windows troubleshooting guides</h2>
     <div class="related-links">

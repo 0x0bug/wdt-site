@@ -41,7 +41,8 @@
         "publisher": {"@type": "Person", "name": "0x0bug", "url": "https://github.com/0x0bug"},
         "isPartOf": {"@id": "https://wdt.digital/#website"},
         "about": ["Windows Firewall", "Microsoft Defender", "Windows security posture", "PowerShell diagnostics"],
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "dateModified": "2026-12-28"
       },
       {
         "@type": "BreadcrumbList",
@@ -70,7 +71,7 @@
     <div class="eyebrow">Windows security troubleshooting</div>
     <h1>Check disabled Windows Firewall profiles with PowerShell</h1>
     <p class="lead">Collect a local security posture snapshot for Domain, Private and Public Firewall profiles together with Microsoft Defender, Secure Boot, TPM and BitLocker state.</p>
-    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · No automatic hardening</p>
+    <p class="article-meta">Windows 10 and Windows 11 · Windows PowerShell 5.1 or PowerShell 7 · No automatic hardening · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
 
     <div class="toc"><strong>On this page</strong><ul><li><a href="#command">Command to run</a></li><li><a href="#checks">Security checks included</a></li><li><a href="#interpretation">How to interpret the result</a></li><li><a href="#limits">Read-only limits</a></li></ul></div>
 
@@ -123,6 +124,15 @@
       <li>Compare the report with the organization’s approved baseline or Microsoft guidance for that environment.</li>
       <li>Make configuration changes only through an authorized administrative process.</li>
     </ol>
+
+    <h2>Check the same evidence without WDT</h2>
+    <p>These built-in Windows PowerShell checks are read-only and can be run without WDT.</p>
+    <pre><code>Get-NetFirewallProfile -PolicyStore ActiveStore |
+  Select-Object Name,Enabled,DefaultInboundAction
+Get-NetConnectionProfile | Select-Object Name,NetworkCategory</code></pre>
+    <p><strong>Illustrative interpretation:</strong> If Public is disabled, verify whether that profile is currently assigned to a connected network and whether a managed policy or other approved firewall explains the state. Do not change the setting solely from a diagnostic warning.</p>
+    <p>See <a href="https://learn.microsoft.com/en-us/powershell/module/netsecurity/get-netfirewallprofile">Microsoft: Get-NetFirewallProfile</a> for command behavior. If a command fails or returns incomplete data, record that limitation rather than assuming the system is healthy.</p>
+
 
     <h2>Related Windows troubleshooting guides</h2>
     <div class="related-links">

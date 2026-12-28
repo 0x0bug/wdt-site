@@ -37,7 +37,8 @@
         "description": "Generate and review a local Windows diagnostic report using Windows Diagnostics Toolkit and Privacy Mode.",
         "url": "https://wdt.digital/cases/windows-diagnostic-report-for-tech-support.html",
         "author": {"@type": "Person", "name": "0x0bug", "url": "https://github.com/0x0bug"},
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "dateModified": "2026-12-28"
       },
       {
         "@type": "HowTo",
@@ -85,12 +86,12 @@
     <div class="eyebrow">Windows technical support</div>
     <h1>Create a Windows diagnostic report for tech support</h1>
     <p class="lead">Generate one local TXT and Markdown report for Windows 10 or Windows 11, review the findings summary and share only the redacted evidence relevant to the support request.</p>
-    <p class="article-meta">No installer · No telemetry · Windows PowerShell 5.1 and PowerShell 7 · Optional Privacy Mode</p>
+    <p class="article-meta">No installer · No telemetry · Windows PowerShell 5.1 and PowerShell 7 · Optional Privacy Mode · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
 
     <div class="toc"><strong>On this page</strong><ul><li><a href="#run">Create the report</a></li><li><a href="#contents">What the report contains</a></li><li><a href="#privacy">Prepare it for sharing</a></li><li><a href="#support">Attach useful evidence</a></li></ul></div>
 
     <h2 id="run">1. Get WDT and create the combined report</h2>
-    <p>Download and extract the <a href="../#quick-start">WDT release ZIP</a>, open PowerShell in the extracted directory and run the combined report command.</p>
+    <p>Download and extract the <a href="../download/">WDT release ZIP</a>, open PowerShell in the extracted directory and run the combined report command.</p>
     <div class="panel article-command"><div class="panel-hd"><span class="ttl">PowerShell 7</span><span class="end"><button type="button" class="wbtn wbtn--mini" data-copy-target="article-command" data-copy-status="article-copy-status" aria-label="Copy the PowerShell command">COPY</button></span></div><pre class="mono-block" id="article-command"><code>pwsh -NoProfile -File .\Invoke-WindowsDiagnostics.ps1 `
   -All -PrivacyMode -ExportMarkdown</code></pre></div><span id="article-copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
     <p id="windows-powershell-51"><strong>Windows PowerShell 5.1</strong></p>
@@ -117,6 +118,7 @@
       <li>Do not treat every WARN item as a required fix; some states are expected on particular systems.</li>
     </ol>
 
+    <p>For before-and-after evidence, see <a href="windows-compare-diagnostic-snapshots.html">compare diagnostic snapshots</a>.</p>
     <h2 id="privacy">4. Review privacy before sharing</h2>
     <p>Privacy Mode replaces common computer names, user names, profile paths, IP and MAC addresses, SIDs, GUIDs and device identifiers with stable per-report tokens. It is intended to make a support report safer to share, not to guarantee complete anonymity.</p>
     <ul class="checklist">
@@ -145,6 +147,16 @@
       <li>It does not replace a debugger, malware scanner or vendor-specific diagnostic package.</li>
       <li>It does not guarantee that every third-party application or hardware fault will appear in the report.</li>
     </ul>
+
+    <h2>Check the same evidence without WDT</h2>
+    <p>These built-in Windows PowerShell checks are read-only and can be run without WDT.</p>
+    <pre><code>Get-CimInstance Win32_OperatingSystem |
+  Select-Object Caption,Version,BuildNumber,LastBootUpTime
+Get-CimInstance Win32_ComputerSystem |
+  Select-Object Manufacturer,Model,TotalPhysicalMemory</code></pre>
+    <p><strong>Illustrative interpretation:</strong> A Windows build and last-boot time help support distinguish an OS-version question from an incident following a recent restart. These commands do not produce a combined or redacted report. For an example of a WDT warning with zero execution errors, see the <a href="../sample-report/">sample report</a>.</p>
+    <p>See <a href="https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-5.1">Microsoft: collecting Windows computer information</a> for command behavior. If a command fails or returns incomplete data, record that limitation rather than assuming the system is healthy.</p>
+
 
     <h2>Related Windows troubleshooting guides</h2>
     <div class="related-links">

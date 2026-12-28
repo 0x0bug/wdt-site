@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Windows Diagnostics Toolkit (WDT) for Windows</title>
+  <meta name="description" content="Run free Windows PowerShell diagnostics in one command or download the pinned beta ZIP, verify its SHA-256 checksum and launch it manually.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#05080b">
+  <link rel="canonical" href="https://wdt.digital/download/">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/social-preview.svg" type="image/svg+xml">
+  <script src="../assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Windows Diagnostics Toolkit">
+  <meta property="og:title" content="Download Windows Diagnostics Toolkit (WDT) for Windows">
+  <meta property="og:description" content="Run free Windows PowerShell diagnostics in one command or download the pinned beta ZIP, verify its SHA-256 checksum and launch it manually.">
+  <meta property="og:url" content="https://wdt.digital/download/">
+  <meta property="og:image" content="https://wdt.digital/assets/social-preview.png">
+  <meta property="og:image:alt" content="Windows Diagnostics Toolkit terminal interface">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Download Windows Diagnostics Toolkit (WDT) for Windows">
+  <meta name="twitter:description" content="Run free Windows PowerShell diagnostics in one command or download the pinned beta ZIP, verify its SHA-256 checksum and launch it manually.">
+  <meta name="twitter:image" content="https://wdt.digital/assets/social-preview.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Download Windows Diagnostics Toolkit (WDT) for Windows",
+      "url": "https://wdt.digital/download/",
+      "description": "Run free Windows PowerShell diagnostics in one command or download the pinned beta ZIP, verify its SHA-256 checksum and launch it manually.",
+      "mainEntity": {
+        "@id": "https://wdt.digital/#software"
+      },
+      "isPartOf": {
+        "@id": "https://wdt.digital/#website"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Windows Diagnostics Toolkit",
+          "item": "https://wdt.digital/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Download",
+          "item": "https://wdt.digital/download/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="route-in">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="hdr" data-open="0">
+  <nav class="hdr-in" aria-label="Primary navigation">
+    <a class="brand" href="../" aria-label="Windows Diagnostics Toolkit home"><span class="brand-mark" aria-hidden="true">WDT</span><span class="brand-name">Windows Diagnostics Toolkit</span></a>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">≡</button>
+    <div class="wnav" id="site-nav"><a href="../">Home</a><a href="../cases/">Guides</a><a href="./">Download</a><a class="gh" href="https://github.com/0x0bug/windows-diagnostics-toolkit">GitHub <span class="link-arrow" aria-hidden="true">↗</span></a></div>
+  </nav>
+</header>
+<main id="main-content">
+  <article class="article">
+    <div class="eyebrow">Free, open-source Windows diagnostics</div>
+    <h1>Download Windows Diagnostics Toolkit</h1>
+    <p class="lead">WDT runs on Windows 10 and 11 with Windows PowerShell 5.1 or PowerShell 7. No installer, package manager or agent is required.</p>
+    <p class="article-meta">Current published release: <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3 (prerelease)</a> · MIT license</p>
+    <h2>Fast start in PowerShell</h2>
+    <p>Open PowerShell and run the official bootstrap to start the published toolkit. Use it only when you trust the source.</p>
+    <div class="panel article-command"><div class="panel-hd"><span class="ttl">PowerShell</span><span class="end"><button type="button" class="wbtn wbtn--mini" data-copy-target="article-command" data-copy-status="article-copy-status" aria-label="Copy the PowerShell command">COPY</button></span></div><pre class="mono-block" id="article-command"><code>irm https://wdt.digital/run.ps1 | iex</code></pre></div><span id="article-copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+
+    <div class="callout"><strong>What this command does:</strong> it downloads and executes the current bootstrap script from wdt.digital. The release archive checksum does not authenticate the bootstrap before execution. On managed or sensitive machines, inspect the script or use the manual release below.</div>
+    <p><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/scripts/bootstrap/run.ps1">Inspect the public bootstrap source</a> · <a href="../#quick-start">More launch options</a>.</p>
+    <h2>Download and verify the release ZIP</h2>
+    <p class="actions"><a class="button primary" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip">Download ZIP</a><a class="button" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip.sha256">SHA-256 file</a></p>
+    <p>Download both files from the same tagged GitHub release. Compare the ZIP hash against the published expected value. If it differs, do not extract or run the ZIP.</p>
+    <pre><code>$expected = '3d8072b9d855699790e11239806be7fe4c1da21fd0ef9e907b4558802c339f16'
+(Get-FileHash .\windows-diagnostics-toolkit-v0.2.0-beta.3.zip -Algorithm SHA256).Hash.ToLowerInvariant() -eq $expected</code></pre>
+    <p>A matching SHA-256 verifies that the bytes match the published expected checksum, not the author's identity. Review the source and your organization's policy when necessary.</p>
+    <h2>Run a local report</h2>
+    <p>Extract the verified ZIP. Open PowerShell in the extracted toolkit directory and launch the interactive interface:</p>
+    <pre><code>.\Invoke-WindowsDiagnostics.ps1</code></pre>
+    <p>For a command-line support report without external network probes:</p>
+    <pre><code>.\Invoke-WindowsDiagnostics.ps1 -All -PrivacyMode -NoExternalNetworkTests -ExportMarkdown</code></pre>
+    <p>If execution is restricted on a managed PC, follow the approved policy rather than changing system-wide settings. Standard-user collection works, but some sources may provide less information. Reports are written locally; review identifying information before submitting them anywhere.</p>
+    <h2>What to do next</h2>
+    <div class="related-links"><a href="../sample-report/">Read a sample diagnostic report</a><a href="../cases/windows-diagnostic-report-for-tech-support.html">Create a support report</a><a href="../cases/">Troubleshooting guides</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">Release notes and all release assets</a></div>
+  </article>
+</main>
+<footer><div class="wrap">Windows Diagnostics Toolkit is read-only and does not automatically repair Windows.</div></footer>
+</body>
+</html>
