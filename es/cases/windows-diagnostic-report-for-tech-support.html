@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informe de diagnóstico de Windows para soporte técnico | WDT</title>
+  <meta name="description" content="Genera un informe local de Windows con PowerShell, revisa los hallazgos y elimina datos sensibles antes de compartirlo con soporte.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#05080b">
+  <link rel="canonical" href="https://wdt.digital/es/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="en" href="https://wdt.digital/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="ru" href="https://wdt.digital/ru/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="de" href="https://wdt.digital/de/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="es" href="https://wdt.digital/es/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="fr" href="https://wdt.digital/fr/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://wdt.digital/pt-br/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://wdt.digital/zh-cn/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="ja" href="https://wdt.digital/ja/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="alternate" hreflang="x-default" href="https://wdt.digital/cases/windows-diagnostic-report-for-tech-support.html">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="icon" href="../../assets/social-preview.svg" type="image/svg+xml">
+  <script src="../../assets/site.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Windows Diagnostics Toolkit">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Informe de diagnóstico de Windows para soporte técnico | WDT">
+  <meta property="og:description" content="Genera un informe local de Windows con PowerShell, revisa los hallazgos y elimina datos sensibles antes de compartirlo con soporte.">
+  <meta property="og:url" content="https://wdt.digital/es/cases/windows-diagnostic-report-for-tech-support.html">
+  <meta property="og:image" content="https://wdt.digital/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Informe de diagnóstico de Windows para soporte técnico | WDT">
+  <meta name="twitter:description" content="Genera un informe local de Windows con PowerShell, revisa los hallazgos y elimina datos sensibles antes de compartirlo con soporte.">
+  <meta name="twitter:image" content="https://wdt.digital/assets/social-preview.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "Informe de diagnóstico de Windows para soporte técnico | WDT",
+  "description": "Genera un informe local de Windows con PowerShell, revisa los hallazgos y elimina datos sensibles antes de compartirlo con soporte.",
+  "url": "https://wdt.digital/es/cases/windows-diagnostic-report-for-tech-support.html",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@id": "https://wdt.digital/#website"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "0x0bug",
+    "url": "https://github.com/0x0bug"
+  }
+}
+  </script>
+</head>
+<body class="route-in">
+<a class="skip-link" href="#main-content">Ir al contenido principal</a>
+<header class="hdr" data-open="0">
+  <nav class="hdr-in" aria-label="Navegación principal">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">WDT</span><span class="brand-name">Windows Diagnostics Toolkit</span></a>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir o cerrar la navegación">≡</button>
+    <div class="wnav" id="site-nav"><a href="../">Inicio</a><a href="./">Guías</a><a href="../download/">Descarga</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit" class="gh">GitHub ↗</a><a href="../#quick-start" class="wbtn wbtn--primary nav-run">Iniciar diagnóstico</a></div>
+  </nav>
+</header>
+<nav class="locale-switch" aria-label="Idioma del sitio"><span>Idioma del sitio:</span> <a href="../../cases/windows-diagnostic-report-for-tech-support.html" lang="en" hreflang="en">English</a> <a href="../../ru/cases/windows-diagnostic-report-for-tech-support.html" lang="ru" hreflang="ru">Русский</a> <a href="../../de/cases/windows-diagnostic-report-for-tech-support.html" lang="de" hreflang="de">Deutsch</a> <a href="windows-diagnostic-report-for-tech-support.html" lang="es" hreflang="es" aria-current="page">Español</a> <a href="../../fr/cases/windows-diagnostic-report-for-tech-support.html" lang="fr" hreflang="fr">Français</a> <a href="../../pt-br/cases/windows-diagnostic-report-for-tech-support.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="../../zh-cn/cases/windows-diagnostic-report-for-tech-support.html" lang="zh-CN" hreflang="zh-CN">简体中文</a> <a href="../../ja/cases/windows-diagnostic-report-for-tech-support.html" lang="ja" hreflang="ja">日本語</a></nav>
+<main id="main-content">
+<div class="article breadcrumb"><a href="../">Inicio</a><span aria-hidden="true">/</span><a href="./">Guías</a><span aria-hidden="true">/</span>Informe de diagnóstico de Windows para soporte técnico | WDT</div><article class="article">
+<h1>Informe de diagnóstico de Windows para soporte técnico | WDT</h1><p class="lead">Genera un informe local TXT y Markdown de Windows 10 u 11, revisa el resumen de hallazgos y comparte solo los datos pertinentes y redactados.</p>
+<p class="article-meta"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3 (Versión preliminar)</a> · Privacy Mode</p>
+<h2 id="run">1. Obtener WDT y crear el informe</h2><p>Descarga y extrae el ZIP verificado de la versión, abre PowerShell en el directorio extraído y ejecuta el comando: <a href="../download/">Descarga</a></p><div class="panel article-command"><div class="panel-hd"><span class="ttl">PowerShell</span><span class="end"><button type="button" class="wbtn wbtn--mini" data-copy-target="article-command" data-copy-status="article-command-status" data-copy-copied="Copiado" data-copy-success="Comando de PowerShell copiado al portapapeles." data-copy-failure="No se pudo acceder al portapapeles. El comando está seleccionado para copiarlo manualmente." data-copy-empty="No hay ningún comando disponible para copiar.">Copiar</button></span></div><pre class="mono-block" id="article-command"><code>pwsh -NoProfile -File .\Invoke-WindowsDiagnostics.ps1 `
+  -All -PrivacyMode -ExportMarkdown</code></pre></div><span id="article-command-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+<p id="windows-powershell-51"><strong>Windows PowerShell 5.1</strong></p><pre><code>powershell.exe -NoProfile -ExecutionPolicy Bypass `
+  -File .\Invoke-WindowsDiagnostics.ps1 `
+  -All -PrivacyMode -ExportMarkdown</code></pre><p>ExecutionPolicy Bypass se aplica una sola vez a ese proceso de PowerShell. No cambia la política de ejecución de todo el equipo.</p>
+<h2 id="contents">2. Qué contiene el informe</h2><p>Cada informe comienza con un resumen. La gravedad se basa en reglas documentadas, no únicamente en el nivel del evento de Windows.</p><div class="diagnostic-grid"><article class="diagnostic-card"><h3>Sistema</h3><p class="module-selector"><code>-Module System</code></p><p>Versión y compilación de Windows, hardware, tiempo activo y contexto del sistema.</p></article><article class="diagnostic-card"><h3>Rendimiento</h3><p class="module-selector"><code>-Module Performance</code></p><p>CPU, memoria, archivo de paginación, falta de recursos y procesos principales.</p></article><article class="diagnostic-card"><h3>Red</h3><p class="module-selector"><code>-Module Network</code></p><p>Adaptadores, IP, DNS, DHCP, rutas, puertas de enlace, proxy y conectividad.</p></article><article class="diagnostic-card"><h3>Seguridad</h3><p class="module-selector"><code>-Module Security</code></p><p>Defender, firewall, Secure Boot, TPM y BitLocker.</p></article><article class="diagnostic-card"><h3>Almacenamiento</h3><p class="module-selector"><code>-Module Disk</code></p><p>Discos físicos, volúmenes, espacio libre y umbrales de advertencia.</p></article><article class="diagnostic-card"><h3>Fallos</h3><p class="module-selector"><code>-Module Crashes,Events</code></p><p>Cierres inesperados, bloqueos, BugChecks, registro de eventos y metadatos de volcados.</p></article><article class="diagnostic-card"><h3>Servicios e inicio</h3><p class="module-selector"><code>-Module Services</code></p><p>Servicios, entradas de inicio y tareas programadas.</p></article><article class="diagnostic-card"><h3>Actualizaciones y hora</h3><p class="module-selector"><code>-Module Updates,Time</code></p><p>Actualizaciones, indicadores de reinicio pendiente y servicio de hora de Windows.</p></article></div>
+<h2 id="review">3. Leer el informe</h2><ol><li>Empieza por el estado general y el resumen.</li><li>Relaciona advertencias y errores con el síntoma y su hora.</li><li>Revisa solo los detalles de módulos vinculados con la solicitud.</li><li>No consideres todo WARN una reparación necesaria: algunos estados son normales.</li></ol><a href="../../sample-report/">Informe de ejemplo (inglés)</a><p><a href="../../cases/windows-compare-diagnostic-snapshots.html">Comparar instantáneas JSON (inglés)</a></p>
+<h2 id="privacy">4. Revisar la privacidad antes de compartir</h2><p>Privacy Mode sustituye nombres habituales del equipo y usuario, rutas de perfil, direcciones IP y MAC, SID, GUID e identificadores de dispositivos por marcadores estables dentro del informe. No garantiza anonimato completo.</p><ul class="checklist"><li>Busca tu nombre de usuario y de equipo reales.</li><li>Revisa nombres de aplicaciones y volcados, mensajes de eventos, sufijos DNS y servidores proxy.</li><li>Elimina credenciales, tokens de acceso, nombres de servidores privados y datos internos de la organización.</li><li>Comparte solo el fragmento pertinente si no hace falta el informe completo.</li></ul><div class="callout">Nunca publiques un informe sin revisar. La salida de módulos individuales es sin procesar; Privacy Mode se aplica al informe combinado de Invoke-WindowsDiagnostics.ps1.</div>
+<h2 id="support">5. Qué adjuntar a la solicitud de soporte</h2><ul><li>Versión y compilación de Windows.</li><li>Comando exacto utilizado.</li><li>Hora del problema.</li><li>Pasos para reproducirlo.</li><li>Hallazgos pertinentes y detalles con los datos sensibles redactados.</li><li>Versión de WDT, release o SHA del commit.</li></ul>
+<h2>Límites de WDT</h2><p>WDT no sube informes, no repara Windows automáticamente y no sustituye un depurador, analizador de malware ni diagnóstico del fabricante. Tampoco garantiza que aparezcan todos los fallos de aplicaciones o hardware.</p>
+<h2>Comprobar datos con Windows sin WDT</h2><p>Estos comandos integrados de PowerShell consultan el estado del equipo sin necesidad de WDT.</p><pre><code>Get-CimInstance Win32_OperatingSystem |
+  Select-Object Caption,Version,BuildNumber,LastBootUpTime
+Get-CimInstance Win32_ComputerSystem |
+  Select-Object Manufacturer,Model,TotalPhysicalMemory</code></pre><p>La compilación de Windows y su último inicio ayudan a distinguir una pregunta sobre la versión del sistema de un incidente tras un reinicio. Estos comandos no generan un informe conjunto ni redactado. Si fallan o devuelven datos incompletos, anota la limitación en vez de asumir que el sistema está bien.</p><p><a href="https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-5.1">Documentación de Microsoft sobre recopilación de información del equipo</a></p>
+<h2>Guías</h2><div class="related-links"><a href="../../cases/windows-application-crashes.html">Registros de fallos de aplicaciones (inglés)</a><a href="../../cases/windows-high-memory-usage.html">Uso elevado de memoria (inglés)</a><a href="../../cases/windows-update-pending-reboot.html">Windows Update puede requerir un reinicio (inglés)</a><a href="../../cases/windows-network-routes.html">Ruta predeterminada o proxy inesperados (inglés)</a><a href="./">Ver las 10 guías</a></div><div class="actions"><a href="../download/" class="button primary">Descarga</a><a href="../../sample-report/">Informe de ejemplo (inglés)</a></div></article>
+</main>
+<footer class="foot"><div class="foot-in"><span class="name">Windows Diagnostics Toolkit</span><span>Licencia MIT · sin afiliación con Microsoft</span></div></footer>
+</body>
+</html>

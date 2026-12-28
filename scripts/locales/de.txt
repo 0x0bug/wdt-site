@@ -1,0 +1,99 @@
+language	Deutsch
+switch	Sprache der Website
+home	Startseite
+guides	Anleitungen
+download	Download
+skip	Zum Hauptinhalt
+nav	Hauptnavigation
+toggle	Navigation öffnen oder schließen
+title_home	Windows Diagnostics Toolkit – Diagnose mit PowerShell
+desc_home	Kostenlose Open-Source-Diagnose für Windows 10 und 11. Lokale Berichte zu System, Abstürzen, Netzwerk und Sicherheit ohne Konfigurationsänderungen.
+title_download	Windows Diagnostics Toolkit (WDT) herunterladen
+desc_download	WDT mit einem PowerShell-Befehl starten oder die Beta-ZIP herunterladen, die SHA-256-Prüfsumme überprüfen und das Toolkit manuell starten.
+title_guides	Windows-Diagnose und Fehlerbehebung – WDT-Anleitungen
+desc_guides	Praktische Anleitungen für Windows 10 und 11: Abstürze, Arbeitsspeicher, Datenträger, Firewall, Updates, Uhrzeit und Netzwerk.
+title_support	Windows-Diagnosebericht für den IT-Support | WDT
+desc_support	Erstellen Sie mit PowerShell einen lokalen Windows-Diagnosebericht, prüfen Sie die Befunde und entfernen Sie sensible Daten vor der Weitergabe.
+hero_a	Windows-Diagnose
+hero_b	mit PowerShell.
+hero_lead	Kostenloses Open-Source-Toolkit für Windows 10 und 11. Es erfasst Systemzustand, Netzwerkeinstellungen und aktuelle Fehler in einem lokalen Supportbericht, ohne die Konfiguration zu ändern. Keine Installation oder zusätzliche Laufzeitumgebung erforderlich.
+run	Diagnose starten
+sample	Beispielbericht (Englisch)
+local	Berichte bleiben lokal
+release	Versionshinweise (Englisch)
+beta	Vorabversion
+quick	Schnellstart
+runps	Start über PowerShell
+fast	Ein Befehl
+warn	Dieser Befehl lädt das Skript run.ps1 von wdt.digital herunter und führt es aus. Verwenden Sie ihn nur bei einer vertrauenswürdigen Quelle; prüfen Sie auf verwalteten oder sensiblen Systemen zunächst den Code.
+verified	Manuelle Prüfung
+manual	Überprüfen Sie die SHA-256-Prüfsumme des Archivs, entpacken Sie es und starten Sie Invoke-WindowsDiagnostics.ps1.
+zip	ZIP herunterladen
+checksum	SHA-256-Datei
+more	WDT herunterladen, prüfen und manuell starten
+inspect	Quellcode des Startskripts
+release_integrity	Integrität der Veröffentlichung
+integrity	Eine übereinstimmende SHA-256-Prüfsumme bestätigt die Übereinstimmung der Bytes mit dem veröffentlichten Wert, nicht die Identität des Autors. Die ZIP-Prüfsumme authentifiziert nicht das vor der Ausführung mit iex geladene Startskript.
+copy	Kopieren
+copied	Kopiert
+copy_ok	PowerShell-Befehl in die Zwischenablage kopiert.
+copy_fail	Kein Zugriff auf die Zwischenablage. Der Befehl ist zum manuellen Kopieren ausgewählt.
+copy_empty	Kein Befehl zum Kopieren vorhanden.
+demo	Oberfläche im Überblick
+demo_text	WDT verwendet eine englischsprachige Oberfläche und Berichte mit gegebenenfalls lokalisierten Windows-Meldungen. In der Browser-Demo können Sie Module auswählen und eine Erfassung simulieren; es findet keine tatsächliche Diagnose statt.
+demo_link	Interaktive Demo öffnen (Englisch)
+automation	Befehlszeile und Automatisierung
+automation_intro	Wählen Sie Module, speichern Sie Snapshots und schreiben Sie Berichte per PowerShell in einen festgelegten Ordner.
+usage	Befehle und Parameter (Englisch)
+compare	JSON-Snapshots vergleichen (Englisch)
+incident	Vorfälle zeitlich untersuchen (Englisch)
+checks	Was WDT prüft
+modules	System~Windows-Version und Build, Hardware, Betriebszeit und Systemkontext.||Leistung~CPU, Arbeitsspeicher, Auslagerungsdatei, Ressourcenengpässe und wichtigste Prozesse.||Netzwerk~Adapter, IP, DNS, DHCP, Routen, Gateways, Proxy und Erreichbarkeit.||Sicherheit~Defender, Firewall, Secure Boot, TPM und BitLocker.||Speicher~Physische Datenträger, Volumes, freier Speicherplatz und Warnschwellen.||Fehler~Abstürze, Hänger, BugChecks, Ereignisprotokolle und Dump-Metadaten.||Dienste und Autostart~Dienste, Autostarteinträge und geplante Aufgaben.||Updates und Uhrzeit~Updates, Hinweise auf ausstehende Neustarts und Status des Windows-Zeitdienstes.
+summary	Wie Befunde eingestuft werden
+summary_text	Jeder Bericht beginnt mit einer Zusammenfassung. Die Schwere richtet sich nach dokumentierten Signalregeln und nicht allein nach der Ereignisstufe in Windows.
+summary_items	Ein einzelnes Critical- oder Error-Ereignis ergibt für sich noch keinen Befund.||ERROR kennzeichnet schwerwiegende Befunde wie kritisch wenig Arbeitsspeicher oder wiederholte aktuelle BugChecks; Ausführungsfehler werden separat gemeldet.||Auto + Stopped allein ist unbestimmt: Trigger-Start-Dienste können absichtlich inaktiv sein.||Wiederholte Ereignisse werden mit Anzahl und erstem sowie letztem Zeitstempel gruppiert.
+classification	Einstufungsregeln (Englisch)
+privacy	Datenschutzmodus (Privacy Mode)
+privacy_intro	Bereiten Sie Berichte zur Weitergabe vor. Gängige Rechner-, Benutzer- und Netzwerkkennungen werden durch typisierte Platzhalter ersetzt.
+privacy_warning	Programmnamen, Dump-Dateinamen und Ereignisprotokoll-Meldungen können weiterhin sensible Angaben enthalten. Prüfen Sie jeden Bericht vor der Weitergabe.
+claims	Nur lesend~Erfasst den Zustand, ohne Windows-Einstellungen zu ändern.||Keine Telemetrie~Keine Verfolgung oder zentrale Übertragung der Berichte.||Überprüfbar~Quellcode, Tests und Sicherheitsrichtlinie sind öffentlich.
+faq	Häufige Fragen
+questions	Sind Administratorrechte erforderlich?~Für die Standarderfassung nicht. Einige Windows-Quellen liefern ohne Rechteerweiterung weniger Details; WDT kennzeichnet fehlende Daten und arbeitet nach Möglichkeit weiter.||Ändert WDT die Systemkonfiguration?~Nein. Die Diagnose erfasst den Zustand, ohne Dienste, Registrierung, Firewall oder Netzwerk zu ändern.||Wo werden die Berichte gespeichert?~Die interaktive Oberfläche schreibt standardmäßig nach .\WindowsDiagnosticsReports. Im Befehlszeilenmodus wird das aktuelle Verzeichnis verwendet, sofern -OutputDirectory nicht angegeben ist.||Was entfernt Privacy Mode?~Gängige Rechner-, Benutzer-, Netzwerk- und Gerätekennungen werden ersetzt. Programm- und Dump-Dateinamen sowie beliebige sensible Ereignisprotokolltexte können erhalten bleiben.||Bedeutet WARN, dass die Erfassung fehlgeschlagen ist?~Nein. WARN kennzeichnet einen prüfenswerten Befund. Modul-Ausführungsfehler werden separat angezeigt und können einen Exitcode ungleich null ergeben.
+trust	Offener, überprüfbarer Quellcode
+trust_text	WDT wird von 0x0bug entwickelt. Prüfen Sie vor der Verwendung in verwalteten Umgebungen den Quellcode, die Tests, die Sicherheitsrichtlinie und den Versionsverlauf.
+trust_links	Quellcode||Releases||CI||Sicherheit||Issues
+footer	MIT-Lizenz · Nicht mit Microsoft verbunden
+guide_intro	Wählen Sie ein Symptom, um den PowerShell-Befehl und die zu prüfenden Belege zu finden.
+guide_notice	Die Anleitung zum Supportbericht ist übersetzt. Die weiteren Fachartikel sind vorerst auf Englisch verfügbar.
+english	Englisch
+open	Öffnen
+all_guides	Alle 10 Anleitungen
+guide_cards	Diagnosebericht für den IT-Support~Erstellen Sie einen bereinigten TXT- und Markdown-Bericht für eine Supportanfrage.||Absturzprotokolle von Anwendungen~Prüfen Sie wiederholte Fehler, Hänger, BugChecks und Dump-Metadaten.||Hoher Arbeitsspeicherverbrauch~Vergleichen Sie freien Speicher, Auslagerungsdatei und besonders ressourcenintensive Prozesse.||Windows Update erfordert möglicherweise einen Neustart~Prüfen Sie installierte Updates, Neustarthinweise und Update-Dienste.||Wenig Speicherplatz oder unklarer Datenträgerzustand~Prüfen Sie physische Datenträger und freien Speicher anhand einer Warnschwelle.||Deaktivierte Firewall-Profile~Prüfen Sie die Profile Domain, Private und Public im Kontext von Defender und Secure Boot.||Windows-Zeitdienst ist beendet~Prüfen Sie W32Time, Startmodus, Uhrzeit und konfigurierte Zeitquelle.||Unerwartete Standardroute oder Proxy~Vergleichen Sie Routenmetriken, Gateways, DNS, DHCP und Proxy.||Diagnose vor und nach Änderungen vergleichen~Erstellen Sie zwei strukturierte Snapshots und vergleichen Sie diese offline.||Windows ist unerwartet neu gestartet~Erfassen Sie Neustart-, Absturz- und Update-Ereignisse in einem Zeitfenster.
+download_lead	WDT läuft unter Windows 10 und 11 mit Windows PowerShell 5.1 oder PowerShell 7. Installer, Paketmanager oder Agent sind nicht erforderlich.
+download_fast	Öffnen Sie PowerShell und führen Sie das offizielle Startskript aus. Verwenden Sie es nur, wenn Sie der Quelle vertrauen.
+download_warn	Der Befehl lädt das aktuelle Startskript von wdt.digital herunter und führt es aus. Die Archivprüfsumme authentifiziert das Skript nicht vor der Ausführung. Prüfen Sie auf verwalteten oder sensiblen Rechnern den Code oder nutzen Sie die manuelle Veröffentlichung unten.
+download_verify	Laden Sie beide Dateien von demselben markierten GitHub-Release herunter. Vergleichen Sie den ZIP-Hash mit dem veröffentlichten Wert. Bei Abweichung das Archiv weder entpacken noch ausführen.
+download_local	Lokalen Bericht erstellen
+download_extract	Entpacken Sie die geprüfte ZIP, öffnen Sie PowerShell im entpackten Verzeichnis und starten Sie die interaktive Oberfläche:
+download_cli	Für einen Befehlszeilen-Supportbericht ohne externe Netzwerkprüfungen:
+download_policy	Wenn die Ausführung auf einem verwalteten PC eingeschränkt ist, halten Sie sich an die freigegebene Richtlinie, statt systemweite Einstellungen zu ändern. Normale Benutzer können Daten erfassen, manche Quellen sind aber eingeschränkt. Berichte werden lokal gespeichert; prüfen Sie sie vor dem Weitergeben.
+download_next	Nächste Schritte
+support_intro	Erstellen Sie einen lokalen TXT- und Markdown-Bericht für Windows 10 oder 11, prüfen Sie die Befunde und geben Sie nur die bereinigten, für die Anfrage relevanten Daten weiter.
+support_run	WDT beziehen und Bericht erstellen
+support_run_text	Laden Sie die geprüfte Release-ZIP herunter, entpacken Sie sie, öffnen Sie PowerShell im neuen Verzeichnis und führen Sie den Befehl aus:
+support_bypass	Der einmalige Parameter ExecutionPolicy Bypass gilt nur für diesen PowerShell-Prozess. Die systemweite Ausführungsrichtlinie bleibt unverändert.
+support_contents	Was der Bericht enthält
+support_read	Bericht effizient lesen
+support_read_items	Beginnen Sie mit dem Gesamtstatus und der Zusammenfassung.||Ordnen Sie Warnungen und Fehler dem Symptom und seinem Zeitpunkt zu.||Öffnen Sie nur die Moduldetails, die für die Anfrage relevant sind.||Betrachten Sie nicht jedes WARN als notwendigen Eingriff; manche Zustände sind erwartbar.
+support_privacy	Datenschutz vor der Weitergabe
+support_privacy_text	Privacy Mode ersetzt gängige Rechner- und Benutzernamen, Profilpfade, IP-, MAC-Adressen, SID, GUID und Gerätekennungen durch berichtsspezifische stabile Platzhalter. Vollständige Anonymität ist dadurch nicht garantiert.
+support_privacy_items	Suchen Sie nach Ihrem tatsächlichen Benutzer- und Rechnernamen.||Prüfen Sie Namen von Anwendungen und Dumps, Ereignismeldungen, DNS-Suffixe und Proxy-Hosts.||Entfernen Sie Zugangsdaten, Zugriffstoken, interne Servernamen und organisationsspezifische Angaben.||Teilen Sie nur den relevanten Ausschnitt, wenn der vollständige Bericht unnötig ist.
+support_raw	Veröffentlichen Sie niemals ungeprüfte Berichte. Die Ausgabe einzelner Module ist unbearbeitet; Privacy Mode gilt für kombinierte Berichte von Invoke-WindowsDiagnostics.ps1.
+support_attach	Was zur Supportanfrage gehört
+support_attach_items	Windows-Version und Build.||Genau verwendeter Befehl.||Zeitpunkt des Problems.||Schritte zur Reproduktion.||Relevante, bereinigte Befunde und Details.||WDT-Version, Release oder Commit-SHA.
+support_limits	Grenzen von WDT
+support_limits_text	WDT lädt keine Berichte hoch, repariert Windows nicht automatisch und ersetzt keinen Debugger, Malware-Scanner oder herstellerspezifische Diagnose. Nicht jeder Fehler einer Anwendung oder Hardware muss im Bericht erscheinen.
+support_native	Belege mit Windows-Bordmitteln ohne WDT prüfen
+support_native_text	Diese integrierten PowerShell-Befehle lesen den Zustand des Rechners ohne WDT.
+support_native_interpret	Windows-Build und letzter Startzeitpunkt helfen, ein Problem mit der OS-Version von einem Vorfall nach einem Neustart zu unterscheiden. Die Befehle erstellen keinen kombinierten bereinigten Bericht. Schlägt ein Befehl fehl oder liefert er unvollständige Daten, dokumentieren Sie dies, statt das System als gesund einzustufen.
+support_ms	Microsoft-Dokumentation zur Erfassung von Rechnerinformationen

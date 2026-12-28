@@ -19,6 +19,28 @@ Do not edit `run.ps1` manually. Synchronize it from the canonical WDT bootstrap.
 - `.github/workflows/` contains validation, drift monitoring, production monitoring, and Pages deployment workflows.
 - `run.ps1` is the published copy of the canonical WDT bootstrap.
 
+## Website languages
+
+The English site remains the default. Russian, German, Spanish, French, Brazilian
+Portuguese, Simplified Chinese and Japanese each have a translated landing page,
+download page, troubleshooting index and support-report guide. Other technical
+articles, the interactive demonstration and actual toolkit output remain English;
+localized pages label those links accordingly. Every translated page has a
+self-canonical and reciprocal `hreflang` including `x-default` for English.
+
+Translation copy lives in `scripts/locales/*.txt`. The standard-library-only
+development helper renders committed static HTML; it is not run by the deployed
+site and adds no dependency to the toolkit. After updating copy or the published
+release URLs/checksum on the English homepage, regenerate and verify the pages:
+
+```console
+python3 scripts/Generate-LocalizedSite.py
+python3 scripts/Generate-LocalizedSite.py --check
+```
+
+The generated pages are discovered by the existing sitemap and artifact pipeline.
+Do not add alternates for articles that are not translated.
+
 ## Local checks
 
 Run the dependency-free static checks with PowerShell:

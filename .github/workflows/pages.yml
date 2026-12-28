@@ -46,6 +46,10 @@ jobs:
         shell: pwsh
         run: ./tests/sitemap.tests.ps1
 
+      - name: Verify generated translations
+        shell: bash
+        run: python3 scripts/Generate-LocalizedSite.py --check
+
       - name: Validate SEO and local references
         shell: pwsh
         run: ./tests/site-seo.tests.ps1
