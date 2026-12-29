@@ -88,7 +88,7 @@
     <div class="eyebrow">Free, open-source Windows diagnostics</div>
     <h1>Download Windows Diagnostics Toolkit</h1>
     <p class="lead">WDT runs on Windows 10 and 11 with Windows PowerShell 5.1 or PowerShell 7. No installer, package manager or agent is required.</p>
-    <p class="article-meta">Current published release: <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3 (prerelease)</a> · MIT license</p>
+    <p class="article-meta">Current published release: <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.4">v0.2.0-beta.4 (prerelease)</a> · MIT license</p>
     <h2>Fast start in PowerShell</h2>
     <p>Open PowerShell and run the official bootstrap to start the published toolkit. Use it only when you trust the source.</p>
     <div class="panel article-command"><div class="panel-hd"><span class="ttl">PowerShell</span><span class="end"><button type="button" class="wbtn wbtn--mini" data-copy-target="article-command" data-copy-status="article-copy-status" aria-label="Copy the PowerShell command">COPY</button></span></div><pre class="mono-block" id="article-command"><code>irm https://wdt.digital/run.ps1 | iex</code></pre></div><span id="article-copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
@@ -96,10 +96,10 @@
     <div class="callout"><strong>What this command does:</strong> it downloads and executes the current bootstrap script from wdt.digital. The release archive checksum does not authenticate the bootstrap before execution. On managed or sensitive machines, inspect the script or use the manual release below.</div>
     <p><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/scripts/bootstrap/run.ps1">Inspect the public bootstrap source</a> · <a href="../#quick-start">More launch options</a>.</p>
     <h2>Download and verify the release ZIP</h2>
-    <p class="actions"><a class="button primary" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip">Download ZIP</a><a class="button" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip.sha256">SHA-256 file</a></p>
+    <p class="actions"><a class="button primary" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.4/windows-diagnostics-toolkit-v0.2.0-beta.4.zip">Download ZIP</a><a class="button" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.4/windows-diagnostics-toolkit-v0.2.0-beta.4.zip.sha256">SHA-256 file</a></p>
     <p>Download both files from the same tagged GitHub release. Compare the ZIP hash against the published expected value. If it differs, do not extract or run the ZIP.</p>
-    <pre><code>$expected = '3d8072b9d855699790e11239806be7fe4c1da21fd0ef9e907b4558802c339f16'
-(Get-FileHash .\windows-diagnostics-toolkit-v0.2.0-beta.3.zip -Algorithm SHA256).Hash.ToLowerInvariant() -eq $expected</code></pre>
+    <pre><code>$expected = '5fee59e675e11c4d26307fae663d5e69690815692a7af2f22dc4c7b863fccff1'
+(Get-FileHash .\windows-diagnostics-toolkit-v0.2.0-beta.4.zip -Algorithm SHA256).Hash.ToLowerInvariant() -eq $expected</code></pre>
     <p>A matching SHA-256 verifies that the bytes match the published expected checksum, not the author's identity. Review the source and your organization's policy when necessary.</p>
     <h2>Run a local report</h2>
     <p>Extract the verified ZIP. Open PowerShell in the extracted toolkit directory and launch the interactive interface:</p>
@@ -108,7 +108,7 @@
     <pre><code>.\Invoke-WindowsDiagnostics.ps1 -All -PrivacyMode -NoExternalNetworkTests -ExportMarkdown</code></pre>
     <p>If execution is restricted on a managed PC, follow the approved policy rather than changing system-wide settings. Standard-user collection works, but some sources may provide less information. Reports are written locally; review identifying information before submitting them anywhere.</p>
     <h2>What to do next</h2>
-    <div class="related-links"><a href="../sample-report/">Read a sample diagnostic report</a><a href="../cases/windows-diagnostic-report-for-tech-support.html">Create a support report</a><a href="../cases/">Troubleshooting guides</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">Release notes and all release assets</a></div>
+    <div class="related-links"><a href="../sample-report/">Read a sample diagnostic report</a><a href="../cases/windows-diagnostic-report-for-tech-support.html">Create a support report</a><a href="../cases/">Troubleshooting guides</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.4">Release notes and all release assets</a></div>
   </article>
 </main>
 <footer><div class="wrap">Windows Diagnostics Toolkit is read-only and does not automatically repair Windows.</div></footer>

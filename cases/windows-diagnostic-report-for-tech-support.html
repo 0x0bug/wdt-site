@@ -100,7 +100,7 @@
     <div class="eyebrow">Windows technical support</div>
     <h1>Create a Windows diagnostic report for tech support</h1>
     <p class="lead">Generate one local TXT and Markdown report for Windows 10 or Windows 11, review the findings summary and share only the redacted evidence relevant to the support request.</p>
-    <p class="article-meta">No installer · No telemetry · Windows PowerShell 5.1 and PowerShell 7 · Optional Privacy Mode · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-28">2026-12-28</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3</a></p>
+    <p class="article-meta">No installer · No telemetry · Windows PowerShell 5.1 and PowerShell 7 · Optional Privacy Mode · Maintained by <a href="https://github.com/0x0bug">0x0bug</a> · Content reviewed <time datetime="2026-12-29">2026-12-29</time> against <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.4">v0.2.0-beta.4</a></p>
 
     <div class="toc"><strong>On this page</strong><ul><li><a href="#run">Create the report</a></li><li><a href="#contents">What the report contains</a></li><li><a href="#privacy">Prepare it for sharing</a></li><li><a href="#support">Attach useful evidence</a></li></ul></div>
 
@@ -117,11 +117,11 @@
     <h2 id="contents">2. Understand what the report contains</h2>
     <div class="article-grid">
       <section class="card"><h3>Findings summary</h3><p>Actionable conditions are grouped as OK, WARN or ERROR before the detailed diagnostic output.</p></section>
-      <section class="card"><h3>System and performance</h3><p>Windows build, hardware summary, uptime, memory, CPU snapshot, pagefile and top processes.</p></section>
+      <section class="card"><h3>System and performance</h3><p>Windows build, hardware, GPU driver provider and version, Device Manager problem codes, uptime, memory, CPU snapshot, pagefile and top processes.</p></section>
       <section class="card"><h3>Security and updates</h3><p>Defender, Firewall, Secure Boot, TPM, BitLocker, installed updates and reboot indicators.</p></section>
       <section class="card"><h3>Network and time</h3><p>Adapters, DNS, DHCP, routes, proxy state, reachability, W32Time source and synchronization context.</p></section>
       <section class="card"><h3>Disk, services and tasks</h3><p>Physical disk health, free space, automatic services not running and optional startup or scheduled-task context.</p></section>
-      <section class="card"><h3>Crashes and Event Logs</h3><p>Recent application failures, hangs, BugCheck events, dump metadata and critical or error events.</p></section>
+      <section class="card"><h3>Crashes and Event Logs</h3><p>Recent application failures, hangs, BugCheck events, WHEA hardware error evidence, dump metadata and grouped critical or error events.</p></section>
     </div>
 
     <h2 id="review">3. Read the report efficiently</h2>

@@ -74,9 +74,9 @@
         },
         "license": "https://opensource.org/license/mit",
         "codeRepository": "https://github.com/0x0bug/windows-diagnostics-toolkit",
-        "softwareVersion": "0.2.0-beta.3",
-        "downloadUrl": "https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip",
-        "releaseNotes": "https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3",
+        "softwareVersion": "0.2.0-beta.4",
+        "downloadUrl": "https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.4/windows-diagnostics-toolkit-v0.2.0-beta.4.zip",
+        "releaseNotes": "https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.4",
         "author": {
           "@type": "Person",
           "name": "0x0bug",
@@ -173,7 +173,7 @@
   <div class="hero-shell">
     <section class="sec hero" id="wdt-hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <a class="release-badge" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">v0.2.0-beta.3 <span>Release notes <span class="link-arrow" aria-hidden="true">↗</span></span></a>
+        <a class="release-badge" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.4">v0.2.0-beta.4 <span>Release notes <span class="link-arrow" aria-hidden="true">↗</span></span></a>
         <h1 class="h-display" id="hero-title">Windows diagnostics <span>with PowerShell.</span></h1>
         <p class="lede">Free, open-source, read-only diagnostics for Windows 10 and 11. Collect system health, network settings and recent failures in a local support report. No installer or extra runtime required.</p>
         <div class="hero-actions">
@@ -221,8 +221,8 @@
           <div class="panel-hd"><h3 class="ttl">Release ZIP</h3><span class="end">Manual verification</span></div>
           <div class="run-method-body">
             <p>Verify the archive with its SHA-256 checksum, then extract it and run <code>Invoke-WindowsDiagnostics.ps1</code>.</p>
-            <div class="release-links"><a class="wbtn" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip">Download ZIP <span aria-hidden="true">↓</span></a> <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.3/windows-diagnostics-toolkit-v0.2.0-beta.3.zip.sha256">SHA-256 file <span aria-hidden="true">↓</span></a></div>
-            <p class="hash-value"><span class="wtag" data-k="ok">SHA-256</span> 3d8072b9d855699790e11239806be7fe4c1da21fd0ef9e907b4558802c339f16</p>
+            <div class="release-links"><a class="wbtn" href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.4/windows-diagnostics-toolkit-v0.2.0-beta.4.zip">Download ZIP <span aria-hidden="true">↓</span></a> <a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/download/v0.2.0-beta.4/windows-diagnostics-toolkit-v0.2.0-beta.4.zip.sha256">SHA-256 file <span aria-hidden="true">↓</span></a></div>
+            <p class="hash-value"><span class="wtag" data-k="ok">SHA-256</span> 5fee59e675e11c4d26307fae663d5e69690815692a7af2f22dc4c7b863fccff1</p>
           </div>
         </article>
       </div>
@@ -234,8 +234,8 @@
         <details><summary>Clone for development</summary><pre class="mono-block"><span class="p">PS&gt;</span> git clone https://github.com/0x0bug/windows-diagnostics-toolkit.git
 <span class="p">PS&gt;</span> cd windows-diagnostics-toolkit
 <span class="p">PS&gt;</span> .\Invoke-WindowsDiagnostics.ps1</pre></details>
-        <details><summary>Release integrity</summary><pre class="mono-block"><span class="p">PS&gt;</span> $expected = '3d8072b9d855699790e11239806be7fe4c1da21fd0ef9e907b4558802c339f16'
-<span class="p">PS&gt;</span> (Get-FileHash .\windows-diagnostics-toolkit-v0.2.0-beta.3.zip -Algorithm SHA256).Hash.ToLowerInvariant() -eq $expected</pre><p>The tagged release binds the archive to a published version. SHA-256 detects whether the downloaded ZIP differs from the expected bytes; it does not establish who produced the file. The ZIP checksum does not authenticate bootstrap code already passed to <code>iex</code>.</p></details>
+        <details><summary>Release integrity</summary><pre class="mono-block"><span class="p">PS&gt;</span> $expected = '5fee59e675e11c4d26307fae663d5e69690815692a7af2f22dc4c7b863fccff1'
+<span class="p">PS&gt;</span> (Get-FileHash .\windows-diagnostics-toolkit-v0.2.0-beta.4.zip -Algorithm SHA256).Hash.ToLowerInvariant() -eq $expected</pre><p>The tagged release binds the archive to a published version. SHA-256 detects whether the downloaded ZIP differs from the expected bytes; it does not establish who produced the file. The ZIP checksum does not authenticate bootstrap code already passed to <code>iex</code>.</p></details>
       </div>
     </section>
   </div>
@@ -329,12 +329,12 @@
   <section class="sec" id="checks">
     <h2>What WDT checks</h2>
     <div class="diagnostic-grid">
-      <article class="diagnostic-card"><h3>System</h3><p class="module-selector"><code>-Module System</code></p><p>Windows version and build, hardware, uptime and core system context.</p></article>
+      <article class="diagnostic-card"><h3>System</h3><p class="module-selector"><code>-Module System</code></p><p>Windows version and build, GPU driver provider/version, device problem codes, hardware and uptime.</p></article>
       <article class="diagnostic-card"><h3>Performance</h3><p class="module-selector"><code>-Module Performance</code></p><p>CPU, memory, pagefile, pressure indicators and top processes.</p></article>
       <article class="diagnostic-card"><h3>Network</h3><p class="module-selector"><code>-Module Network</code></p><p>Adapters, IP, DNS, DHCP, routes, gateways, proxy and reachability.</p></article>
       <article class="diagnostic-card"><h3>Security</h3><p class="module-selector"><code>-Module Security</code></p><p>Defender, Firewall, Secure Boot, TPM and BitLocker.</p></article>
       <article class="diagnostic-card"><h3>Storage</h3><p class="module-selector"><code>-Module Disk</code></p><p>Physical disks, volumes, free space and warning thresholds.</p></article>
-      <article class="diagnostic-card"><h3>Failures</h3><p class="module-selector"><code>-Module Crashes,Events</code></p><p>Crashes, hangs, BugChecks, Event Log evidence and dump metadata.</p></article>
+      <article class="diagnostic-card"><h3>Failures</h3><p class="module-selector"><code>-Module Crashes,Events</code></p><p>Crashes, hangs, BugChecks, WHEA hardware error events, Event Log evidence and dump metadata.</p></article>
       <article class="diagnostic-card"><h3>Services and startup</h3><p class="module-selector"><code>-Module Services</code></p><p>Services, startup entries and scheduled tasks.</p></article>
       <article class="diagnostic-card"><h3>Updates and time</h3><p class="module-selector"><code>-Module Updates,Time</code></p><p>Updates, pending reboot indicators and Windows Time state.</p></article>
     </div>
@@ -407,7 +407,7 @@ DeviceId     : <span class="now">&lt;ID-1&gt;</span></pre></div>
 
   <section class="sec trust-block" aria-labelledby="trust-title">
     <div><span class="kicker">Project review</span><h2 id="trust-title">Open source and reviewable</h2><p>WDT is maintained by 0x0bug as an open-source Windows diagnostics project. Review the source, tests, security policy and release history before using it in a managed environment.</p></div>
-    <nav class="trust-links" aria-label="Project review links"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit">Source</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.3">Releases</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/actions">CI</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/SECURITY.md">Security</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/issues/new/choose">Issues</a></nav>
+    <nav class="trust-links" aria-label="Project review links"><a href="https://github.com/0x0bug/windows-diagnostics-toolkit">Source</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/releases/tag/v0.2.0-beta.4">Releases</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/actions">CI</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/blob/main/SECURITY.md">Security</a><a href="https://github.com/0x0bug/windows-diagnostics-toolkit/issues/new/choose">Issues</a></nav>
   </section>
 
   <section class="sec">

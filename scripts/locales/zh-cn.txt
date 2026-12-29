@@ -48,7 +48,7 @@ usage	命令与参数（英文）
 compare	比较 JSON 快照（英文）
 incident	按时间调查故障（英文）
 checks	WDT 检查哪些内容
-modules	系统~Windows 版本和内部版本号、硬件、运行时间及系统背景信息。||性能~CPU、内存、页面文件、资源压力指标和主要进程。||网络~适配器、IP、DNS、DHCP、路由、网关、代理与可达性。||安全~Defender、防火墙、Secure Boot、TPM 和 BitLocker。||存储~物理磁盘、卷、可用空间和告警阈值。||故障~崩溃、无响应、BugCheck、事件日志和转储元数据。||服务与启动~服务、启动项和计划任务。||更新与时间~更新、待重启指标和 Windows 时间服务状态。
+modules	系统~Windows 版本和内部版本号、硬件、GPU 驱动程序信息、设备问题和运行时间。||性能~CPU、内存、页面文件、资源压力指标和主要进程。||网络~适配器、IP、DNS、DHCP、路由、网关、代理与可达性。||安全~Defender、防火墙、Secure Boot、TPM 和 BitLocker。||存储~物理磁盘、卷、可用空间和告警阈值。||故障~崩溃、无响应、BugCheck、WHEA 硬件错误、事件日志和转储元数据。||服务与启动~服务、启动项和计划任务。||更新与时间~更新、待重启指标和 Windows 时间服务状态。
 summary	检查结果如何分类
 summary_text	每份报告都以结果摘要开头。严重程度依据已记录的信号规则，而非仅凭 Windows 事件的原始级别。
 summary_items	单条 Critical 或 Error 事件本身并不构成检查结果。||ERROR 表示严重问题，例如内存极度不足或近期反复发生 BugCheck；模块执行失败另行报告。||仅 Auto + Stopped 属于不确定状态，按触发器启动的服务可能正常处于空闲状态。||重复事件按次数及首次、末次时间戳归组。
